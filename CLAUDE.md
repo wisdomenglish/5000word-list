@@ -28,7 +28,7 @@
 - [vocabulary-data.js](vocabulary-data.js) — 外部單字庫（4,548 字，格式：`{w, z, p}`；2026-06-11 由 4,391 擴充至 5,565 後，2026-06-12 精簡純變化形回 4,549，並 AI 校正中文釋義標點，保留原形＋真形容詞/獨立詞；2026-11-20 刪除殘缺重複的 `ssel`，併入 `vessel`）
 - [phrases-data.js](phrases-data.js) — 外部片語庫（1,125 條，格式：`{p, z}`）
 - [manifest.json](manifest.json) — PWA 設定（name: 5000英文單字學習）
-- [sw.js](sw.js) — Service Worker，支援離線使用（目前版本：`vocab-app-v153`）
+- [sw.js](sw.js) — Service Worker，支援離線使用（目前版本：`vocab-app-v154`）
 - [icon-192.png](icon-192.png) / [icon-512.png](icon-512.png) — Wisdom logo 圖示
 
 ### 功能
@@ -206,6 +206,14 @@
 - **未收錄**：`111學年全國模擬考2.pdf`、`115 第一次全國公私立高中模擬考.pdf`（掃描頁面旋轉 90 度，OCR 找不到中譯英頁）、`115年中區模考題3.pdf`（PDF 缺第 13 頁）；同一份考卷不同檔名（如 114 全模 E2 與 114 北模 E2）已去重
 - **UI**：`renderTranslationList()`（分類篩選 `trFilter` + 「🎲 隨機抽一題沒練過的」`trRandom()`）→ `openTranslationSet(id)` → `renderTranslationSet()`。每題 textarea（草稿存記憶體 `trDrafts`，切換譯文不會清掉）、「看參考譯文」（`trRevealed`）、「標記已練習」（`localStorage['vocab_translation_done']`，key 為 `{setId}#{index}`，同時 `incrementDailyCount()` 計入今日目標）。點擊全走事件委派 `data-tr-*`
 - **新增考卷**：在 `TRANSLATION_SETS` 加一筆即可（`id` 只能用英數與 `-`），記得升 `sw.js`
+
+### 作文範文架構（2026-12-05 新增）
+
+- **入口**：首頁青色橫幅卡 `.home-es-card`（「英語影片」下方，使用者指定放首頁）→ `switchTab('essay')` → `#essaySection`（不進 `bnavMap`）
+- **來源**：`G:\我的雲端硬碟\Teaching\高中英文\校稿區\作文範本50回\高中英文作文範文講義.pdf`（講義版 105 頁，使用者選的；同資料夾另有 18MB 的「50題合併版」內容相同、沒用）。每回有題目說明、基礎版／進階版範文、中文直譯、實用句型
+- **做法**：PDF 中文字型沒有對照表、抽不出中文，所以**每頁轉成圖片**（1240px 寬 WebP q60，共 103 張約 18MB，放 `essays/u{回數}-{頁}.webp`）；標題從同資料夾的 `.docx` 抓。資料檔 [essay-samples-data.js](essay-samples-data.js) 的 `ESSAY_SAMPLES`：`[{n,title,pages:[檔名],h}]`。產生腳本在當次 session 的 scratchpad（PyMuPDF＋Pillow，用 `uv run --native-tls --with pymupdf --with pillow`），沒進 repo；每回起始頁用 PDF 文字層的「UNIT 0x」判斷（第 21、29、46 回有 3 頁）
+- **UI**：`renderEssayList()`（page-hero＋搜尋 `esQuery`＋50 張 `.es-card`，已讀打勾）→ `openEssayUnit(n)` → `renderEssayUnit()`（頁面圖、上一回／下一回）。點頁面開全螢幕看圖器 `#esViewer`（`openEssayViewer`／`esvToggleZoom` 放大 2.2 倍並維持中心點／`esvStep` 換頁，鍵盤 Esc／←→）。已讀存 `localStorage['vocab_essay_read']`
+- **離線**：圖片**不預先快取**（18MB 太大），靠 sw.js 的 cache-first 在看過時存起來；`essay-samples-data.js` 有加進預快取清單
 
 ### 更多題庫架構（2026-10-08 新增，首頁入口，目前僅導覽骨架，內容待日後實作）
 
@@ -1138,7 +1146,7 @@ python3 -m notebooklm login
 - **generateVocabQuiz max_tokens**：必須設為 `4096`（非 1024），10 道題目的 JSON 約需 2500–3000 tokens，1024 會截斷 → `Unexpected end of JSON input` → 500 錯誤
 - **generateVocabQuiz 共享題庫快取（2026-06-12，省 token）**：出題前先用 `quizCacheKey(word)`（小寫、非英數轉 `_`）查 Firebase Realtime DB `/quiz-cache/{key}`，只對「未快取」的單字呼叫 Claude，生成後寫回；跨所有學生每個單字題目只生成一次，命中快取 0 token、約 9 倍快。`initializeFirebase()` 取得 `dbRef`；Firebase 連不上時 fallback 為原本即時生成（不會壞）。回傳依原請求順序合併「快取 + 新生成」。無 TTL（句子不會過期）。若日後啟用 `cefrLevel`，key 會加 `__{cefr}` 後綴避免混用。客戶端 `QUIZ_FN_URL` 打的是 base `generateVocabQuiz`（非 V2/V3）
 - **generateVocabQuiz 唯一解檢查（2026-10-22，使用者回報 sufficient 題目 adequate 也對）**：生成模型（haiku-4-5）常把正解的近義詞當干擾項。現在流程是 生成 → `verifyAndRepairQuizQuestions()`（`claude-haiku-5-5`，`output_config.effort:"medium"`，逐題列出所有「放進空格也正確」的選項）→ 有多個就用檢查模型提供的替換字換掉干擾項再檢查一次 → 仍不唯一就整個單字重新生成一次再檢查 → 還不行就不出這題。通過的題目標 `v: 2`（`QUIZ_VERIFIED_VERSION`）；**`/quiz-cache` 與客戶端 `vocab_quiz_{word}` 都只信任 `v>=2`**，舊快取不批次重產，而是被請求到時先送檢查（通過就補標 v 沿用、不通過就修或重產）。生成 prompt 也加了「干擾項禁止用近義詞」規則。檢查服務出錯時題目照樣回傳但不標 v、客戶端不存本機（下次會再檢查）。函式 `timeoutSeconds` 拉到 180（新單字首次出題約 30 秒：生成 ~17s + 檢查 ~13s；命中快取 ~1s）
-- **Service Worker 快取版本**：更動 `index.html` 或 `vocabulary-data.js` 需同步升版 `sw.js` 的 `CACHE` 常數（目前 `vocab-app-v153`），否則舊使用者看不到更新
+- **Service Worker 快取版本**：更動 `index.html` 或 `vocabulary-data.js` 需同步升版 `sw.js` 的 `CACHE` 常數（目前 `vocab-app-v154`），否則舊使用者看不到更新
 - **檔案編碼**：`functions/index.js` 和 `package.json` 必須存為 UTF-8（無 BOM），Windows PowerShell redirect 可能產生 UTF-16 BOM 導致部署失敗
 - **⚠️ `line-bot-firebase/functions` 沒有 `package-lock.json`（2026-07-31 發現）**：deploy 時 Cloud Build 用當下 npm 解析到的版本安裝依賴，沒有鎖版本。曾經因此在完全沒改 `package.json` 的情況下，某次 deploy 突然開始失敗（Cloud Run "Container Healthcheck failed"，log 顯示 `Cannot find module '@firebase/app'`，`firebase-admin` 的 database 模組透過 `@firebase/database-compat` 間接需要 `@firebase/app` 和 `@firebase/app-compat`，但這兩個套件沒有被宣告成 `dependencies`、也不會被 npm 自動安裝）。已明確把 `@firebase/app`、`@firebase/app-compat` 加進 `package.json` 的 `dependencies` 並 `npm install` 產生 `package-lock.json`（現在存在了，之後 deploy 會鎖版本，不會再無預警漂移）。日後若又遇到「程式沒改、deploy 卻突然 500/健康檢查失敗」，先查 Cloud Run log 找 `Cannot find module`，不要假設是自己的程式碼壞掉。
 - **行事曆 iCal 日期格式化**：`formatCalendarEvents` 使用 `evt.start`（YYYY-MM-DD 字串）手動格式化日期，不使用 `toLocaleDateString`（Cloud Run 環境下對 Invalid Date 輸出字串 "Invalid Date"）；`startObj` 存為毫秒 timestamp（`getTime()`），用 `getUTC*` 方法讀取時間
