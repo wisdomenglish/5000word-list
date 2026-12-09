@@ -80,11 +80,19 @@ function filledButton(label, action) {
   };
 }
 
+// 會議、師訓這類要出席的場次改用「出席／請假」按鈕；標題裡有「完成、取消、暫停、假單、評鑒表」的
+// 是跟師訓有關的工作（例如「師訓評鑒表完成」「補填完師訓假單」），維持完成／未完成
+function isAttendanceEvent(title) {
+  const t = String(title || "");
+  return /會議|師訓/.test(t) && !/完成|取消|暫停|假單|評鑒表/.test(t);
+}
+
 function buildReminderFlex(evt, cleanTitle, isToday) {
   const title = (cleanTitle || evt.title || "未命名行程").trim();
-  // 按鈕代傳的文字要對上 detectCalendarIntent 的 /^(完成|未完成)/ 才會被記錄；message action 上限 300 字
+  // 按鈕代傳的文字要對上 detectCalendarIntent 的 /^(完成|未完成|出席|請假)/ 才會被記錄；message action 上限 300 字
   const reportTitle = title.slice(0, 280);
   const heading = isToday ? "今日行程提醒" : "明日行程提醒";
+  const attendance = isAttendanceEvent(title);
 
   const rows = [
     infoRow("行程", title),
@@ -94,17 +102,24 @@ function buildReminderFlex(evt, cleanTitle, isToday) {
   if (evt.location) rows.push(infoRow("地點", evt.location));
   const desc = cleanDescription(evt.description);
   if (desc) rows.push(infoRow("內容", desc));
-  rows.push(infoRow("備註", "尚未完成可直接回覆「未完成 工作名稱 預計日期」"));
+  rows.push(infoRow("備註", attendance
+    ? "無法出席請按「請假」，也可直接回覆「請假 行程名稱 原因」"
+    : "尚未完成可直接回覆「未完成 工作名稱 預計日期」"));
 
   const footer = [];
   footer.push({
     type: "box",
     layout: "horizontal",
     spacing: "sm",
-    contents: [
-      outlineButton("尚未完成", { type: "message", label: "尚未完成", text: `未完成 ${reportTitle}` }),
-      filledButton("回報已完成", { type: "message", label: "回報已完成", text: `完成 ${reportTitle}` })
-    ]
+    contents: attendance
+      ? [
+          outlineButton("請假", { type: "message", label: "請假", text: `請假 ${reportTitle}` }),
+          filledButton("出席", { type: "message", label: "出席", text: `出席 ${reportTitle}` })
+        ]
+      : [
+          outlineButton("尚未完成", { type: "message", label: "尚未完成", text: `未完成 ${reportTitle}` }),
+          filledButton("回報已完成", { type: "message", label: "回報已完成", text: `完成 ${reportTitle}` })
+        ]
   });
 
   return {
@@ -190,4 +205,4 @@ function buildFollowUpFlex(titles) {
   };
 }
 
-module.exports = { buildReminderFlex, buildFollowUpFlex };
+module.exports = { buildReminderFlex, buildFollowUpFlex, isAttendanceEvent };

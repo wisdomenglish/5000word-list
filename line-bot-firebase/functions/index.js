@@ -952,7 +952,7 @@ function rruleOccursOn(rawDtstart, rruleStr, exdates, targetDateStr) {
 
 function detectCalendarIntent(text) {
   const normalized = text.replace(/　/g, " ").trim();
-  if (/^(完成|未完成)/.test(text)) return "task_report";
+  if (/^(完成|未完成|出席|請假)/.test(text)) return "task_report";
   if (/^(教師名單|老師名單|教師清單|老師清單|查看老師名單|查看教師名單|目前老師名單|目前教師名單)$/.test(normalized)) return "teacher_list";
   if (/^新增老師(\s+.*)?$/.test(normalized)) return "add_teacher";
   if (/^我的ID$/i.test(normalized)) return "my_id";
@@ -2513,17 +2513,24 @@ async function handleCalendarMessage(userMessage, replyToken, token, userId) {
   try {
     const intent = detectCalendarIntent(userMessage);
     if (intent === "task_report") {
-      const m = userMessage.match(/^(完成|未完成)\s*(.*)/);
+      const m = userMessage.match(/^(完成|未完成|出席|請假)\s*(.*)/);
       const status = m[1];
       const taskTitle = m[2].trim();
       if (!taskTitle) {
-        await replyLineMessage(replyToken, { type: "text", text: "請在「完成」或「未完成」後面加上工作名稱\n\n例如：\n完成 比對高二複手冊\n未完成 批改作業" }, token);
+        const hint = status === "出席" || status === "請假"
+          ? "請在「出席」或「請假」後面加上行程名稱\n\n例如：\n出席 北區師訓\n請假 高中部教務會議"
+          : "請在「完成」或「未完成」後面加上工作名稱\n\n例如：\n完成 比對高二複手冊\n未完成 批改作業";
+        await replyLineMessage(replyToken, { type: "text", text: hint }, token);
         return;
       }
       await saveTaskReport(userId, taskTitle, status);
-      const replyText = status === "完成"
-        ? `✅ 已記錄：【${taskTitle}】完成！\n\n謝謝老師回報 😊`
-        : `📝 已記錄：【${taskTitle}】未完成。\n\n已記下，加油！🙏`;
+      const replyTexts = {
+        "完成": `✅ 已記錄：【${taskTitle}】完成！\n\n謝謝老師回報 😊`,
+        "未完成": `📝 已記錄：【${taskTitle}】未完成。\n\n已記下，加油！🙏`,
+        "出席": `✅ 已記錄：【${taskTitle}】出席。\n\n謝謝老師回報 😊`,
+        "請假": `📝 已記錄：【${taskTitle}】請假。\n\n已記下，謝謝老師告知 🙏`
+      };
+      const replyText = replyTexts[status];
       await replyLineMessage(replyToken, { type: "text", text: replyText }, token);
       return;
     }
