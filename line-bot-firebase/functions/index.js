@@ -1048,6 +1048,9 @@ const BOT2_FORM_SECTIONS = [
 const BOT2_PROGRESS_SHEETS = [];
 
 // 「其他」裡的代課格式：點按鈕後 bot 回傳範本文字，老師長按複製後填寫
+// 「素材庫」回覆下方附的 OneDrive 資料提取連結（原本是舊選單的「資料提取」格）
+const BOT2_DATA_RETRIEVAL_URL = "https://1drv.ms/f/c/ed0685dff9d8666e/IgBuZtj534UGIIDtRKwAAAAAAYTlelnAavWfpGvsQc2xli0?e=NBHWes";
+
 const BOT2_SUB_TEMPLATES = {
   "代課單填寫格式": "",
   "代課回報格式": ""
@@ -2623,7 +2626,13 @@ async function handleCalendarMessage(userMessage, replyToken, token, userId) {
       return;
     }
     if (intent === "content_intake_help") {
-      await replyLineMessage(replyToken, { type: "text", text: buildContentIntakeHelpMessage() }, token);
+      await replyLineMessage(replyToken, [
+        { type: "text", text: buildContentIntakeHelpMessage() },
+        buildLinkListFlex("資料提取", "📂 資料提取", [{ items: [
+          { label: "開啟資料提取（OneDrive）", url: BOT2_DATA_RETRIEVAL_URL },
+          { label: "Notion素材", url: STANDARDIZED_ARTICLES_NOTION_URL }
+        ] }])
+      ], token);
       return;
     }
     if (intent === "subscribe") {
