@@ -395,8 +395,11 @@ function getOpenAIApiKey() {
   return OPENAI_VOCAB_API_KEY.value() || process.env.OPENAI_API_KEY;
 }
 
+// gpt-5-mini 已被 OpenAI 下架（2026-12 回 404 model_not_found），改用 Fluent 正式環境在用的模型
+const OPENAI_DEFAULT_MODEL = "gpt-5.6-luna";
+
 function getFrankOpenAIModel() {
-  return process.env.OPENAI_FRANK_MODEL || process.env.OPENAI_LINEBOT_MODEL || process.env.OPENAI_VOCAB_MODEL || "gpt-5-mini";
+  return process.env.OPENAI_FRANK_MODEL || process.env.OPENAI_LINEBOT_MODEL || process.env.OPENAI_VOCAB_MODEL || OPENAI_DEFAULT_MODEL;
 }
 
 async function createOpenAIResponse(input, maxOutputTokens = 1800, textFormat = { type: "text" }) {
@@ -463,6 +466,25 @@ async function callOpenAIText(systemPrompt, userMessage, maxOutputTokens = 1800)
   const data = await createOpenAIResponse([
     { role: "developer", content: systemPrompt },
     { role: "user", content: userMessage }
+  ], maxOutputTokens);
+  return getOpenAIOutputText(data);
+}
+
+// 一次送多張圖片（images: [{ base64, mediaType }]，依傳送順序）
+async function callOpenAIVisionMulti(systemPrompt, images, userText, maxOutputTokens = 2600) {
+  const data = await createOpenAIResponse([
+    { role: "developer", content: systemPrompt },
+    {
+      role: "user",
+      content: [
+        { type: "input_text", text: userText },
+        ...images.map(img => ({
+          type: "input_image",
+          image_url: `data:${img.mediaType};base64,${img.base64}`,
+          detail: "high"
+        }))
+      ]
+    }
   ], maxOutputTokens);
   return getOpenAIOutputText(data);
 }
@@ -2961,7 +2983,45 @@ ${userMessage}
 
 // 收到圖片：若有等待改寫指令則改寫，否則給 Feedback
 // client 可傳入指定的 Anthropic 實例（Frank 用 anthropic、Wisdom 用 anthropicWisdom）；未傳則預設 Wisdom
+// LINE 一次傳多張照片時，每張是一個獨立事件（message.imageSet 標示同一組與總張數）。
+// 作文模式要等整組到齊再一起處理，否則第一張會用掉作文模式、其餘幾張被當成一般照片略過。
+// 回傳整組的 messageId（依傳送順序）表示由這個事件負責處理；回傳 null 表示還沒到齊或已由別的事件處理。
+async function collectEssayImageSet(event) {
+  initializeFirebase();
+  const set = event.message.imageSet;
+  const key = `${event.source.userId}_${set.id}`.replace(/[.#$\[\]\/]/g, "_");
+  const ref = dbRef.ref(`/essay-image-sets/${key}`);
+  const result = await ref.transaction(cur => {
+    const v = cur || { total: set.total, createdAt: Date.now() };
+    v.images = v.images || {};
+    v.images["i" + set.index] = event.message.id;
+    if (!v.claimedBy && Object.keys(v.images).length >= v.total) v.claimedBy = event.message.id;
+    return v;
+  });
+  const v = result.snapshot.val();
+  if (!result.committed || !v || v.claimedBy !== event.message.id) {
+    console.log(`[INFO] Essay image set ${set.id}: ${v && v.images ? Object.keys(v.images).length : "?"}/${set.total} received, waiting for the rest`);
+    return null;
+  }
+  await ref.remove();
+  return Object.entries(v.images)
+    .sort((a, b) => Number(a[0].slice(1)) - Number(b[0].slice(1)))
+    .map(e => e[1]);
+}
+
+// 多張照片處理較久，reply token 可能已失效；失敗時改用 push 送出，避免學生收不到結果
+async function replyOrPushLineMessage(replyToken, message, token, userId) {
+  try {
+    await replyLineMessage(replyToken, message, token);
+  } catch (e) {
+    console.error("[WARN] Reply failed, falling back to push:", e.message);
+    await pushLineMessage(userId, message, token);
+  }
+}
+
 async function handleImageMessage(messageId, replyToken, token, userId, client) {
+  const messageIds = Array.isArray(messageId) ? messageId : [messageId];
+  const imageCount = messageIds.length;
   try {
     initializeFirebase();
     const snap = await dbRef.ref(`/pending-rewrite/${userId}`).get();
@@ -2974,7 +3034,7 @@ async function handleImageMessage(messageId, replyToken, token, userId, client) 
 
     const essayContext = await getEssayContext(userId);
 
-    const { base64, mediaType } = await fetchLineImageAsBase64(messageId, token);
+    const images = await Promise.all(messageIds.map(id => fetchLineImageAsBase64(id, token)));
 
     let systemPrompt;
     if (level === "進階") {
@@ -3101,6 +3161,14 @@ async function handleImageMessage(messageId, replyToken, token, userId, client) 
 - 絕對不使用 ** 粗體標記（LINE 不支援 markdown），可用 emoji 標示重點。`;
     }
 
+    if (imageCount > 1) {
+      systemPrompt += `
+
+【多張圖片】學生這次一次傳了 ${imageCount} 張圖片（依傳送順序排列）。請先判斷它們的關係：可能是同一篇作文的好幾頁、題目圖加作文，或是好幾篇不同的作文。
+- 同一篇作文的多頁、或題目＋作文：合併成一篇處理。
+- 不同篇的作文：每一篇都要各自完整處理，各用一組完整的回覆格式，並在每篇開頭加上「📄 第 1 篇」「📄 第 2 篇」這樣的標題分開。不可以只處理其中一篇，也不可以把後面幾篇簡化帶過。`;
+    }
+
     if (essayContext) {
       systemPrompt = `你正在跟這位學生繼續之前的作文討論，請把以下先前內容納入考量，不要當成全新的對話。
 
@@ -3115,10 +3183,11 @@ ${essayContext.lastReply}
 ${systemPrompt}`;
     }
 
+    const userText = ((level === "初階" || level === "進階") ? `請提供${level}改寫` : "請給予作文批改 Feedback")
+      + (imageCount > 1 ? `（共 ${imageCount} 張圖片）` : "");
     if (client === "openai") {
-      const userText = (level === "初階" || level === "進階") ? `請提供${level}改寫` : "請給予作文批改 Feedback";
-      const outputText = await callOpenAIVision(systemPrompt, base64, mediaType, userText, level ? 6000 : 8000);
-      await replyLineMessage(replyToken, { type: "text", text: outputText }, token);
+      const outputText = await callOpenAIVisionMulti(systemPrompt, images, userText, Math.min((level ? 6000 : 8000) * imageCount, 12000));
+      await replyOrPushLineMessage(replyToken, { type: "text", text: outputText }, token, userId);
       await saveEssayContext(userId, essayContext ? essayContext.essayText : null, outputText);
       return;
     }
@@ -3127,25 +3196,24 @@ ${systemPrompt}`;
       initializeAnthropicWisdom();
       client = anthropicWisdom;
     }
-    const userText = (level === "初階" || level === "進階") ? `請提供${level}改寫` : "請給予作文批改 Feedback";
     const message = await client.messages.create({
       model: "claude-haiku-4-5-20251001",
-      max_tokens: level ? 2048 : 4096,
+      max_tokens: Math.min((level ? 2048 : 4096) * imageCount, 16000),
       system: systemPrompt,
       messages: [{
         role: "user",
         content: [
-          { type: "image", source: { type: "base64", media_type: mediaType, data: base64 } },
+          ...images.map(img => ({ type: "image", source: { type: "base64", media_type: img.mediaType, data: img.base64 } })),
           { type: "text", text: userText }
         ]
       }]
     });
-    const replyText = message.content[0].text;
-    await replyLineMessage(replyToken, { type: "text", text: replyText }, token);
+    const replyText = extractTextFromClaudeMessage(message);
+    await replyOrPushLineMessage(replyToken, { type: "text", text: replyText }, token, userId);
     await saveEssayContext(userId, essayContext ? essayContext.essayText : null, replyText);
   } catch (error) {
     console.error("[ERROR] handleImageMessage:", error.message);
-    await replyLineMessage(replyToken, { type: "text", text: "抱歉，處理圖片時發生錯誤。請稍後再試。" }, token);
+    await replyOrPushLineMessage(replyToken, { type: "text", text: "抱歉，處理圖片時發生錯誤。請稍後再試。" }, token, userId);
   }
 }
 
@@ -3589,7 +3657,9 @@ app.post("/", async (req, res) => {
           const hasPendingRewrite = essaySnap.exists() && Date.now() < essaySnap.val().expiresAt;
           const essayContextActive = hasPendingRewrite ? null : await getEssayContext(event.source.userId);
           if (hasPendingRewrite || essayContextActive) {
-            await handleImageMessage(event.message.id, event.replyToken, botCredentials.token, event.source.userId);
+            const setIds = event.message.imageSet && event.message.imageSet.total > 1 ? await collectEssayImageSet(event) : [event.message.id];
+            if (!setIds) continue;
+            await handleImageMessage(setIds, event.replyToken, botCredentials.token, event.source.userId);
           } else if (await isFrankSolveModeActive(event.source.userId)) {
             await refreshFrankSolveMode(event.source.userId);
             await handleWisdomImageSolve(event.message.id, event.replyToken, botCredentials.token);
@@ -3607,7 +3677,9 @@ app.post("/", async (req, res) => {
             console.log(hasPendingRewrite
               ? "[INFO] Frank essay mode pending, processing as essay correction/rewrite"
               : "[INFO] Frank essay context active, treating photo as essay follow-up (e.g. 補傳作文題目)");
-            await handleImageMessage(event.message.id, event.replyToken, botCredentials.token, event.source.userId, "openai");
+            const setIds = event.message.imageSet && event.message.imageSet.total > 1 ? await collectEssayImageSet(event) : [event.message.id];
+            if (!setIds) continue;
+            await handleImageMessage(setIds, event.replyToken, botCredentials.token, event.source.userId, "openai");
           } else {
             // 解題模式才處理照片，否則保持靜默交由老師親自回覆
             const solveActive = await isFrankSolveModeActive(event.source.userId);
@@ -5196,7 +5268,7 @@ async function createOpenAIJsonResponse(input, schema, maxOutputTokens = 2200) {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      model: process.env.OPENAI_VOCAB_MODEL || "gpt-5-mini",
+      model: process.env.OPENAI_VOCAB_MODEL || OPENAI_DEFAULT_MODEL,
       input,
       max_output_tokens: maxOutputTokens,
       text: {
