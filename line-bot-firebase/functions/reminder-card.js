@@ -150,6 +150,43 @@ function buildReminderFlex(evt, cleanTitle, isToday) {
   };
 }
 
+// 同一位老師當天的所有提醒合併成一次推播（LINE 免費方案每月 200 則，一次推播不論幾則訊息只算 1 則）。
+// 多張卡片放進可左右滑的 carousel：一個 carousel 最多 12 張、內容不能太大，超過就再開一個；
+// 一次推播最多 5 則訊息，回傳的陣列超過 5 則時呼叫端要分批推。
+// items: [{ evt, cleanTitle, isToday }]
+const CAROUSEL_MAX_BUBBLES = 12;
+const CAROUSEL_MAX_CHARS = 45000; // LINE carousel 上限 50KB，留一點餘裕
+
+function buildReminderMessages(items) {
+  const cards = items.map(it => buildReminderFlex(it.evt, it.cleanTitle, it.isToday));
+  if (cards.length === 1) return cards;
+
+  const groups = [];
+  let current = [];
+  let size = 0;
+  for (const card of cards) {
+    const cardSize = JSON.stringify(card.contents).length;
+    if (current.length && (current.length >= CAROUSEL_MAX_BUBBLES || size + cardSize > CAROUSEL_MAX_CHARS)) {
+      groups.push(current);
+      current = [];
+      size = 0;
+    }
+    current.push(card);
+    size += cardSize;
+  }
+  if (current.length) groups.push(current);
+
+  return groups.map(group => {
+    if (group.length === 1) return group[0];
+    const titles = group.map(c => c.altText.replace(/^.*?：/, "")).join("");
+    return {
+      type: "flex",
+      altText: `行程提醒（共 ${group.length} 項，左右滑動查看）：${titles}`.slice(0, 400),
+      contents: { type: "carousel", contents: group.map(c => c.contents) }
+    };
+  });
+}
+
 // 23:00 未回報催促卡片：列出今天提醒過、但老師還沒回報的工作，每件各附一組回報按鈕
 const FOLLOW_UP_MAX_TASKS = 5;
 
@@ -205,4 +242,4 @@ function buildFollowUpFlex(titles) {
   };
 }
 
-module.exports = { buildReminderFlex, buildFollowUpFlex, isAttendanceEvent };
+module.exports = { buildReminderFlex, buildReminderMessages, buildFollowUpFlex, isAttendanceEvent };

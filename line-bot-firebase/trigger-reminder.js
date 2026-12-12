@@ -182,9 +182,10 @@ function parseEventTarget(title) {
   return { names, cleanTitle };
 }
 
-async function sendPush(to, message) {
+// 回傳 { ok, monthlyLimit }：失敗時呼叫端不寫 /calendar-sent；monthlyLimit 表示本月推播額度用完
+async function sendPush(to, messages) {
   return new Promise((resolve, reject) => {
-    const data = JSON.stringify({ to, messages: [message] });
+    const data = JSON.stringify({ to, messages });
     const req = https.request({
       hostname: "api.line.me", port: 443, path: "/v2/bot/message/push",
       method: "POST",
@@ -199,10 +200,11 @@ async function sendPush(to, message) {
       res.on("end", () => {
         if (res.statusCode === 200) {
           console.log(`    ✅ → ${to}`);
+          resolve({ ok: true, monthlyLimit: false });
         } else {
           console.log(`    ❌ → ${to}: HTTP ${res.statusCode} ${body}`);
+          resolve({ ok: false, monthlyLimit: res.statusCode === 429 && /monthly limit/i.test(body) });
         }
-        resolve();
       });
     });
     req.on("error", reject);
@@ -387,6 +389,8 @@ async function main() {
     ...tomorrowEvents.map(e => ({ ...e, isToday: false }))
   ];
 
+  // 先整理每位老師要收的提醒，再每人推播一次（省 LINE 每月推播額度，與 calendarReminder 相同）
+  const queue = new Map(); // userId → [{ evt, cleanTitle, isToday, key }]
   for (const evt of allEventsToSend) {
     const { names, cleanTitle } = parseEventTarget(evt.title);
     const dayLabel = evt.isToday ? "today" : "tomorrow";
@@ -404,15 +408,32 @@ async function main() {
 
     for (const userId of targetIds) {
       const key = `${evt.id}_${evt.start}_${userId}`;
-      if (sentData[key] || newSentRecords[key]) {
+      if (sentData[key]) {
         console.log(`    SKIP ${userId} (already sent)`);
         continue;
       }
-      // 只在真的要發送時才載入，--cache-only（GitHub Actions 每天 07:00）不需要這個模組
-      const { buildReminderFlex } = require("./functions/reminder-card");
-      const msg = buildReminderFlex(evt, cleanTitle, evt.isToday);
-      await sendPush(userId, msg);
-      newSentRecords[key] = { sentAt: Date.now(), eventTitle: evt.title, eventStart: evt.start };
+      if (!queue.has(userId)) queue.set(userId, []);
+      queue.get(userId).push({ evt, cleanTitle, isToday: evt.isToday, key });
+    }
+  }
+
+  // 只在真的要發送時才載入，--cache-only（GitHub Actions 每天 07:00）不需要這個模組
+  const { buildReminderMessages } = require("./functions/reminder-card");
+  for (const [userId, items] of queue) {
+    const messages = buildReminderMessages(items);
+    let result = { ok: true, monthlyLimit: false };
+    for (let i = 0; i < messages.length && result.ok; i += 5) {
+      result = await sendPush(userId, messages.slice(i, i + 5));
+    }
+    if (!result.ok) {
+      if (result.monthlyLimit) {
+        console.log("    ⚠️  本月 LINE 推播額度已用完，停止發送（未送出的不記錄，之後可再補發）");
+        break;
+      }
+      continue;
+    }
+    for (const it of items) {
+      newSentRecords[it.key] = { sentAt: Date.now(), eventTitle: it.evt.title, eventStart: it.evt.start };
     }
   }
 
