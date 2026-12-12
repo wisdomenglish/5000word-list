@@ -10,7 +10,7 @@ const { Anthropic } = require("@anthropic-ai/sdk");
 const admin = require("firebase-admin");
 const crypto = require("crypto");
 const express = require("express");
-const { buildReminderFlex, buildFollowUpFlex } = require("./reminder-card");
+const { buildReminderMessages, buildFollowUpFlex } = require("./reminder-card");
 
 // ========== Bot Config ==========
 const BOT_CONFIG = {
@@ -209,7 +209,11 @@ async function pushLineMessage(to, message, token) {
           resolve(responseData);
         } else {
           console.error(`[ERROR] Failed to push: ${res.statusCode}`, responseData);
-          reject(new Error(`HTTP ${res.statusCode}`));
+          // 呼叫端靠 status/body 分辨「每月額度用完」（429 + monthly limit）和其他錯誤
+          const err = new Error(`HTTP ${res.statusCode}`);
+          err.status = res.statusCode;
+          err.body = responseData;
+          reject(err);
         }
       });
     });
@@ -3704,6 +3708,33 @@ exports.generateListeningQuiz = onRequest({ cors: true, invoker: "public" }, asy
   }
 });
 // ========== 行事曆定時提醒 ==========
+// LINE 回 429 有兩種：每月推播額度用完（body 寫 monthly limit）和一般的請求太快，只有前者要停手並通知
+function isLineMonthlyLimitError(err) {
+  return err && err.status === 429 && /monthly limit/i.test(String(err.body || ""));
+}
+
+// Wisdom Assistant（Bot 2）每月額度用完時，改用 Frank 的 Bot 1 通知管理者（Bot 2 自己已經推不出去）。
+// 同一個 LINE Provider 底下 userId 相同，所以可以用 Bot 1 推給同一個人；每天最多通知一次
+const CALENDAR_ALERT_USER_ID = "U795afcd27f7012e5091e148880346c2e";
+
+async function notifyCalendarQuotaExhausted(unsentUserIds, teacherMapping) {
+  try {
+    const taiwanNow = new Date(Date.now() + 8 * 60 * 60 * 1000);
+    const dateStr = taiwanNow.toISOString().slice(0, 10);
+    const flagRef = dbRef.ref(`/calendar-quota-alert/${dateStr}`);
+    if ((await flagRef.get()).exists()) return;
+    const nameById = {};
+    for (const [name, id] of Object.entries(teacherMapping || {})) nameById[id] = name;
+    const names = unsentUserIds.map(id => nameById[id] || id.slice(0, 9));
+    const text = `⚠️ Wisdom Assistant 本月 LINE 推播額度已用完\n━━━━━━━━━━━━━━━━\n今天有 ${names.length} 位老師的行程提醒沒送出：\n${names.join("、")}\n\n沒送出的不會記成已發送，明天 8:00 會再試（額度要等下個月才會恢復）。需要更多額度可到 LINE Official Account Manager 升級方案。`;
+    await pushLineMessage(CALENDAR_ALERT_USER_ID, { type: "text", text }, getCredential("LINE_CHANNEL_ACCESS_TOKEN"));
+    await flagRef.set({ notifiedAt: Date.now(), unsent: names.length });
+    console.log(`[INFO] Quota-exhausted alert sent (${names.length} unsent)`);
+  } catch (error) {
+    console.error("[ERROR] notifyCalendarQuotaExhausted:", error.message);
+  }
+}
+
 exports.calendarReminder = onSchedule({
   schedule: "0 8 * * *",
   timeZone: "Asia/Taipei"
@@ -3746,8 +3777,9 @@ exports.calendarReminder = onSchedule({
     const teacherMapping = await getTeacherMapping();
     const subscriberSet = new Set(subscribers);
 
-    // Helper function to send events for a specific day
-    async function sendEventsForDay(evts, isToday) {
+    // 先整理每位老師要收的提醒（今天的排前面），再每人推播一次，省 LINE 每月推播額度
+    const queue = new Map(); // userId → [{ evt, cleanTitle, isToday, key }]
+    async function collectEventsForDay(evts, isToday) {
       for (const evt of evts) {
         const { names, cleanTitle } = parseEventTarget(evt.title);
         let targetIds;
@@ -3763,31 +3795,55 @@ exports.calendarReminder = onSchedule({
         for (const userId of targetIds) {
           const safeEventId = String(evt.id).replace(/[.#$\[\]/@]/g, "_");
           const key = `${safeEventId}_${evt.start}_${userId}`;
-          const sentRef = dbRef.ref(`/calendar-sent/${key}`);
-          const snap = await sentRef.get();
+          const snap = await dbRef.ref(`/calendar-sent/${key}`).get();
           if (snap.exists()) {
             console.log(`[INFO] Event "${evt.title}" already sent to ${userId}, skipping`);
             continue;
           }
-          const message = buildReminderFlex(evt, cleanTitle, isToday);
-          try {
-            await pushLineMessage(userId, message, token);
-            console.log(`[INFO] Sent "${evt.title}" to ${userId}`);
-          } catch (pushError) {
-            console.error(`[ERROR] Failed to push to ${userId}:`, pushError.message);
-          }
-          await sentRef.set({
-            sentAt: Date.now(),
-            eventTitle: evt.title,
-            eventStart: evt.start
-          });
+          if (!queue.has(userId)) queue.set(userId, []);
+          queue.get(userId).push({ evt, cleanTitle, isToday, key });
         }
       }
     }
+    await collectEventsForDay(todayEvents, true);
+    await collectEventsForDay(tomorrowEvents, false);
 
-    // Send today's events first, then tomorrow's
-    await sendEventsForDay(todayEvents, true);
-    await sendEventsForDay(tomorrowEvents, false);
+    let sentUsers = 0;
+    const unsentUsers = [];
+    let quotaExhausted = false;
+    for (const [userId, items] of queue) {
+      if (quotaExhausted) {
+        unsentUsers.push(userId);
+        continue;
+      }
+      const messages = buildReminderMessages(items);
+      try {
+        // 一次推播最多 5 則訊息；正常每人一次就送完
+        for (let i = 0; i < messages.length; i += 5) {
+          await pushLineMessage(userId, messages.slice(i, i + 5), token);
+        }
+      } catch (pushError) {
+        // 沒送出就不寫 /calendar-sent，下次執行（隔天以「今日提醒」）還會再送；晚上也不會誤催
+        console.error(`[ERROR] Failed to push ${items.length} reminder(s) to ${userId}:`, pushError.message);
+        unsentUsers.push(userId);
+        if (isLineMonthlyLimitError(pushError)) quotaExhausted = true;
+        continue;
+      }
+      const sentAt = Date.now();
+      for (const it of items) {
+        await dbRef.ref(`/calendar-sent/${it.key}`).set({
+          sentAt,
+          eventTitle: it.evt.title,
+          eventStart: it.evt.start
+        });
+      }
+      sentUsers++;
+      console.log(`[INFO] Sent ${items.length} reminder(s) to ${userId} in one push`);
+    }
+    console.log(`[INFO] Pushed to ${sentUsers} users, ${unsentUsers.length} not sent`);
+    if (quotaExhausted) {
+      await notifyCalendarQuotaExhausted(unsentUsers, teacherMapping);
+    }
     console.log("[INFO] Calendar reminder job completed successfully");
   } catch (error) {
     console.error("[ERROR] Calendar reminder job failed:", error.message);
