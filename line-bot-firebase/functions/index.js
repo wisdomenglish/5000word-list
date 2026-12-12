@@ -291,6 +291,35 @@ async function handleReportBind(bind, replyToken, token, userId, botConfig) {
   }
 }
 
+// 「綁定Fluent 123456」：老師在 Fluent 設定頁產生 6 位數綁定碼，傳給 bot 後，
+// 由這裡呼叫 Fluent 的 /api/line/link（共用密鑰）把這個 LINE userId 綁到老師帳號，
+// 之後 Fluent 每天早上 9 點的作業回報也會推播到這個 LINE。
+async function handleFluentLink(code, replyToken, token, userId) {
+  const url = process.env.FLUENT_LINK_URL || "https://fluent-english--english-app-c1097.asia-east1.hosted.app/api/line/link";
+  const secret = process.env.FLUENT_LINK_SECRET;
+  if (!secret) {
+    await replyLineMessage(replyToken, { type: "text", text: "❌ Fluent 綁定尚未設定完成，請聯絡管理員。" }, token);
+    return;
+  }
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-line-link-secret": secret },
+      body: JSON.stringify({ code, lineUserId: userId })
+    });
+    if (response.ok) {
+      await replyLineMessage(replyToken, { type: "text", text: "✅ 已綁定 Fluent" + String.fromCharCode(10, 10) + "之後每天早上 9 點的學生作業回報也會傳到這裡。" + String.fromCharCode(10) + "要解除請回 Fluent「設定」頁按「解除綁定」。" }, token);
+    } else if (response.status === 404) {
+      await replyLineMessage(replyToken, { type: "text", text: "❌ 綁定碼錯誤或已過期（15 分鐘內有效），請回 Fluent 設定頁重新產生。" }, token);
+    } else {
+      await replyLineMessage(replyToken, { type: "text", text: "❌ 綁定失敗，請稍後再試" }, token);
+    }
+  } catch (e) {
+    console.error("[ERROR] handleFluentLink:", e.message);
+    try { await replyLineMessage(replyToken, { type: "text", text: "❌ 綁定失敗，請稍後再試" }, token); } catch (_) {}
+  }
+}
+
 // ========== 快取 ==========
 function generateCacheKey(intent, text) {
   const input = `${intent}:${text.toLowerCase().trim()}`;
@@ -3511,6 +3540,8 @@ app.post("/", async (req, res) => {
           await handleReportBind(true, event.replyToken, botCredentials.token, event.source.userId, botConfig);
         } else if (/^解除回報$/.test(userMessage.trim())) {
           await handleReportBind(false, event.replyToken, botCredentials.token, event.source.userId, botConfig);
+        } else if (botConfig.imageMode === "solve" && /^綁定\s*Fluent\s*\d{6}$/i.test(userMessage.trim())) {
+          await handleFluentLink(userMessage.trim().match(/\d{6}/)[0], event.replyToken, botCredentials.token, event.source.userId);
         } else if (isEssayContinuation) {
           // 延續前一次作文批改/改寫對話（例如學生說「全都要改」，或補充作文題目）
           const generateFn = botConfig.imageMode === "rewrite" ? callClaudeWisdom : callOpenAIText;
