@@ -274,49 +274,49 @@ const MAGAZINE_UNITS_SC202512 = {
         "id": 1,
         "question": "Oil is an important ______ that is bought and sold around the world.",
         "options": [
-          "A. ceremony",
-          "B. comedy",
-          "C. commodity",
-          "D. colony"
+          "A. commodity",
+          "B. colony",
+          "C. ceremony",
+          "D. comedy"
         ],
-        "answer": "C",
-        "explanation": "【選項解析】\n- (A) ceremony (n.) 典禮\n- (B) comedy (n.) 喜劇\n- (C) commodity (n.) 商品 (正解)\n- (D) colony (n.) 殖民地"
+        "answer": "A",
+        "explanation": "【選項解析】\n- (A) commodity (n.) 商品 (正解)\n- (B) colony (n.) 殖民地\n- (C) ceremony (n.) 典禮\n- (D) comedy (n.) 喜劇"
       },
       {
         "id": 2,
         "question": "The ______ of the award will receive a prize of $1,000.",
         "options": [
-          "A. recipient",
-          "B. receipt",
+          "A. receipt",
+          "B. recipient",
           "C. reception",
           "D. recipe"
         ],
-        "answer": "A",
-        "explanation": "【選項解析】\n- (A) recipient (n.) 接受者；得獎者 (正解)\n- (B) receipt (n.) 收據\n- (C) reception (n.) 接待；歡迎會\n- (D) recipe (n.) 食譜"
+        "answer": "B",
+        "explanation": "【選項解析】\n- (A) receipt (n.) 收據\n- (B) recipient (n.) 接受者；得獎者 (正解)\n- (C) reception (n.) 接待；歡迎會\n- (D) recipe (n.) 食譜"
       },
       {
         "id": 3,
         "question": "There was an ______ silence after he forgot her name.",
         "options": [
-          "A. accurate",
-          "B. awkward",
-          "C. annual",
+          "A. awkward",
+          "B. annual",
+          "C. accurate",
           "D. ancient"
         ],
-        "answer": "B",
-        "explanation": "【選項解析】\n- (A) accurate (adj.) 準確的\n- (B) awkward (adj.) 尷尬的 (正解)\n- (C) annual (adj.) 每年的\n- (D) ancient (adj.) 古老的"
+        "answer": "A",
+        "explanation": "【選項解析】\n- (A) awkward (adj.) 尷尬的 (正解)\n- (B) annual (adj.) 每年的\n- (C) accurate (adj.) 準確的\n- (D) ancient (adj.) 古老的"
       },
       {
         "id": 4,
         "question": "A copy of my résumé is ______ with this letter.",
         "options": [
-          "A. exhausted",
+          "A. exposed",
           "B. excluded",
-          "C. exposed",
-          "D. enclosed"
+          "C. enclosed",
+          "D. exhausted"
         ],
-        "answer": "D",
-        "explanation": "【選項解析】\n- (A) exhausted (v.) 使筋疲力盡\n- (B) excluded (v.) 排除\n- (C) exposed (v.) 暴露\n- (D) enclosed (v.) 附上 (正解)"
+        "answer": "C",
+        "explanation": "【選項解析】\n- (A) exposed (v.) 暴露\n- (B) excluded (v.) 排除\n- (C) enclosed (v.) 附上 (正解)\n- (D) exhausted (v.) 使筋疲力盡"
       }
     ],
     "cloze": {
@@ -325,34 +325,34 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 1,
           "options": [
-            "A. unless",
-            "B. until",
-            "C. although",
-            "D. when"
+            "A. until",
+            "B. unless",
+            "C. when",
+            "D. although"
           ],
-          "answer": "D",
+          "answer": "C",
           "explanation": "when 表「當…時」：發現禮物是轉送的時候會覺得受傷。"
         },
         {
           "id": 2,
           "options": [
-            "A. or",
-            "B. for",
+            "A. for",
+            "B. but",
             "C. so",
-            "D. but"
+            "D. or"
           ],
-          "answer": "D",
+          "answer": "B",
           "explanation": "but 但是：轉送禮物很實用，但禮物必須狀況良好，前後語意轉折。"
         },
         {
           "id": 3,
           "options": [
-            "A. where",
-            "B. what",
-            "C. who",
+            "A. who",
+            "B. where",
+            "C. what",
             "D. which"
           ],
-          "answer": "C",
+          "answer": "A",
           "explanation": "keep track of 後接名詞子句；指「送你這件東西的人」，用 who。"
         },
         {
@@ -369,12 +369,12 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 5,
           "options": [
-            "A. happily",
-            "B. happiness",
-            "C. happy",
-            "D. to happy"
+            "A. to happy",
+            "B. happily",
+            "C. happiness",
+            "D. happy"
           ],
-          "answer": "C",
+          "answer": "D",
           "explanation": "make + O + adj. 使某人…；make her happy 讓她開心。"
         }
       ]
@@ -392,27 +392,27 @@ const MAGAZINE_UNITS_SC202512 = {
         "(I) scarf",
         "(J) tag"
       ],
-      "passage": "This watch was a [1] from my grandfather.\n\nI see your [2], but I still disagree.\n\nMom left a [3] on the fridge saying she'd be home late.\n\nThe shoes came in a [4] with the brand's logo on it.\n\nThe used car is old but still in good [5].\n\nCheck the price [6] before you buy the shirt.\n\nShe made a great [7] to finish the project on time.\n\nIt was so cold that I wrapped a wool [8] around my neck.\n\nWe sang a song and lit the candles for her [9].\n\nThe books on the top shelf were covered in [10].",
+      "passage": "I see your [1], but I still disagree.\n\nThis watch was a [2] from my grandfather.\n\nMom left a [3] on the fridge saying she'd be home late.\n\nThe books on the top shelf were covered in [4].\n\nIt was so cold that I wrapped a wool [5] around my neck.\n\nThe used car is old but still in good [6].\n\nCheck the price [7] before you buy the shirt.\n\nThe shoes came in a [8] with the brand's logo on it.\n\nWe sang a song and lit the candles for her [9].\n\nShe made a great [10] to finish the project on time.",
       "answers": {
-        "1": "F",
-        "2": "H",
+        "1": "H",
+        "2": "F",
         "3": "G",
-        "4": "B",
-        "5": "C",
-        "6": "J",
-        "7": "E",
-        "8": "I",
+        "4": "D",
+        "5": "I",
+        "6": "C",
+        "7": "J",
+        "8": "B",
         "9": "A",
-        "10": "D"
+        "10": "E"
       }
     },
     "discourse": {
       "options": [
-        "A. They believe it is a practical way to recycle and save money.",
+        "A. Otherwise, the person who gave it to you might find out and feel hurt.",
         "B. Dan agrees that regifting should never be allowed.",
-        "C. Make sure the item looks brand new and suits the new owner.",
-        "D. Otherwise, the person who gave it to you might find out and feel hurt.",
-        "E. She feels that Lisa did not think about what would make her happy."
+        "C. She feels that Lisa did not think about what would make her happy.",
+        "D. They believe it is a practical way to recycle and save money.",
+        "E. Make sure the item looks brand new and suits the new owner."
       ],
       "paragraphs": [
         "Many people have received gifts they did not want.",
@@ -421,10 +421,10 @@ const MAGAZINE_UNITS_SC202512 = {
         "In the dialogue, Beth is unhappy that Lisa regifted a scarf to her. [4]"
       ],
       "answers": {
-        "1": "A",
-        "2": "C",
-        "3": "D",
-        "4": "E"
+        "1": "D",
+        "2": "E",
+        "3": "A",
+        "4": "C"
       }
     },
     "reading": {
@@ -445,36 +445,36 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 2,
           "question": "What should you do before regifting an item?",
           "options": [
-            "A. Tell the original giver about it.",
-            "B. Use it a few times first.",
-            "C. Put it in a different color box.",
-            "D. Remove any gift tags or personal notes."
+            "A. Put it in a different color box.",
+            "B. Remove any gift tags or personal notes.",
+            "C. Use it a few times first.",
+            "D. Tell the original giver about it."
           ],
-          "answer": "D",
+          "answer": "B",
           "explanation": "細節題。「Remove any gift tags or personal notes.」"
         },
         {
           "id": 3,
           "question": "How did Beth find out the scarf was regifted?",
           "options": [
-            "A. Dan saw Lisa buy it.",
-            "B. A note from someone else was in the box.",
-            "C. Lisa told her directly.",
-            "D. The scarf was old and dirty."
+            "A. A note from someone else was in the box.",
+            "B. The scarf was old and dirty.",
+            "C. Dan saw Lisa buy it.",
+            "D. Lisa told her directly."
           ],
-          "answer": "B",
+          "answer": "A",
           "explanation": "細節題。「There was a note enclosed in the box. It was from someone who gave it to her last Christmas.」"
         },
         {
           "id": 4,
           "question": "What does Dan think the real problem is?",
           "options": [
-            "A. Lisa spent too little money.",
-            "B. Beth feels Lisa didn't think about what would make her happy.",
+            "A. Beth feels Lisa didn't think about what would make her happy.",
+            "B. Beth doesn't like scarves.",
             "C. The scarf is not new.",
-            "D. Beth doesn't like scarves."
+            "D. Lisa spent too little money."
           ],
-          "answer": "B",
+          "answer": "A",
           "explanation": "細節題。Dan：「It seems to be the feeling that she didn’t think about what would make you happy.」"
         }
       ]
@@ -700,25 +700,25 @@ const MAGAZINE_UNITS_SC202512 = {
         "id": 1,
         "question": "Tokyo is a huge ______ area with more than 37 million people.",
         "options": [
-          "A. metropolitan",
-          "B. fragile",
-          "C. temporary",
+          "A. fragile",
+          "B. temporary",
+          "C. metropolitan",
           "D. domestic"
         ],
-        "answer": "A",
-        "explanation": "【選項解析】\n- (A) metropolitan (adj.) 大都市的 (正解)\n- (B) fragile (adj.) 脆弱的\n- (C) temporary (adj.) 暫時的\n- (D) domestic (adj.) 家庭的；國內的"
+        "answer": "C",
+        "explanation": "【選項解析】\n- (A) fragile (adj.) 脆弱的\n- (B) temporary (adj.) 暫時的\n- (C) metropolitan (adj.) 大都市的 (正解)\n- (D) domestic (adj.) 家庭的；國內的"
       },
       {
         "id": 2,
         "question": "Thousands of people cheered because the fireworks show was truly ______.",
         "options": [
-          "A. tedious",
-          "B. reluctant",
+          "A. reluctant",
+          "B. timid",
           "C. spectacular",
-          "D. timid"
+          "D. tedious"
         ],
         "answer": "C",
-        "explanation": "【選項解析】\n- (A) tedious (adj.) 乏味的\n- (B) reluctant (adj.) 不情願的\n- (C) spectacular (adj.) 壯觀的 (正解)\n- (D) timid (adj.) 膽小的"
+        "explanation": "【選項解析】\n- (A) reluctant (adj.) 不情願的\n- (B) timid (adj.) 膽小的\n- (C) spectacular (adj.) 壯觀的 (正解)\n- (D) tedious (adj.) 乏味的"
       },
       {
         "id": 3,
@@ -726,23 +726,23 @@ const MAGAZINE_UNITS_SC202512 = {
         "options": [
           "A. decoration",
           "B. destination",
-          "C. destruction",
-          "D. description"
+          "C. description",
+          "D. destruction"
         ],
         "answer": "B",
-        "explanation": "【選項解析】\n- (A) decoration (n.) 裝飾\n- (B) destination (n.) 目的地 (正解)\n- (C) destruction (n.) 毀滅\n- (D) description (n.) 描述"
+        "explanation": "【選項解析】\n- (A) decoration (n.) 裝飾\n- (B) destination (n.) 目的地 (正解)\n- (C) description (n.) 描述\n- (D) destruction (n.) 毀滅"
       },
       {
         "id": 4,
         "question": "The street was ______ by thousands of colorful lights.",
         "options": [
-          "A. isolated",
-          "B. illuminated",
-          "C. imitated",
-          "D. interrupted"
+          "A. interrupted",
+          "B. imitated",
+          "C. isolated",
+          "D. illuminated"
         ],
-        "answer": "B",
-        "explanation": "【選項解析】\n- (A) isolated (v.) 孤立\n- (B) illuminated (v.) 照亮 (正解)\n- (C) imitated (v.) 模仿\n- (D) interrupted (v.) 打斷"
+        "answer": "D",
+        "explanation": "【選項解析】\n- (A) interrupted (v.) 打斷\n- (B) imitated (v.) 模仿\n- (C) isolated (v.) 孤立\n- (D) illuminated (v.) 照亮 (正解)"
       }
     ],
     "cloze": {
@@ -752,9 +752,9 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 1,
           "options": [
             "A. into",
-            "B. over",
+            "B. out",
             "C. off",
-            "D. out"
+            "D. over"
           ],
           "answer": "A",
           "explanation": "turn into… 變成…。"
@@ -762,42 +762,42 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 2,
           "options": [
-            "A. between",
-            "B. among",
-            "C. through",
-            "D. beneath"
+            "A. through",
+            "B. beneath",
+            "C. between",
+            "D. among"
           ],
-          "answer": "C",
+          "answer": "A",
           "explanation": "through 穿過：搭雪橇穿越森林。"
         },
         {
           "id": 3,
           "options": [
-            "A. sold",
-            "B. selling",
-            "C. sell",
-            "D. sells"
+            "A. sells",
+            "B. sell",
+            "C. sold",
+            "D. selling"
           ],
-          "answer": "B",
+          "answer": "D",
           "explanation": "現在分詞 selling 表主動，修飾 booths：販售點心和手工藝品的攤位。"
         },
         {
           "id": 4,
           "options": [
-            "A. where",
-            "B. that",
-            "C. what",
+            "A. what",
+            "B. where",
+            "C. that",
             "D. who"
           ],
-          "answer": "B",
+          "answer": "C",
           "explanation": "關係代名詞 that 指 a suspension bridge，在子句中當主詞。"
         },
         {
           "id": 5,
           "options": [
-            "A. unless",
+            "A. as if",
             "B. so that",
-            "C. as if",
+            "C. unless",
             "D. even though"
           ],
           "answer": "B",
@@ -818,27 +818,27 @@ const MAGAZINE_UNITS_SC202512 = {
         "(I) sleigh",
         "(J) theater"
       ],
-      "passage": "A new [1] was built across the river.\n\nPaper cutting is a traditional Chinese [2].\n\nMeeting the famous actor was the [3] of my trip.\n\nIn the story, Santa rides a [4] pulled by reindeer.\n\nMy grandmother buys fresh vegetables at the [5] every morning.\n\nMany wild animals live deep in the [6].\n\nWe watched a play at the city [7] last night.\n\nWe bought hot chocolate from a small [8] at the night market.\n\nThe concert was held in a huge indoor [9] that seats 15,000 people.\n\nThe painting shows a peaceful [10] of hills and rivers.",
+      "passage": "The painting shows a peaceful [1] of hills and rivers.\n\nThe concert was held in a huge indoor [2] that seats 15,000 people.\n\nWe watched a play at the city [3] last night.\n\nMany wild animals live deep in the [4].\n\nWe bought hot chocolate from a small [5] at the night market.\n\nPaper cutting is a traditional Chinese [6].\n\nMeeting the famous actor was the [7] of my trip.\n\nA new [8] was built across the river.\n\nIn the story, Santa rides a [9] pulled by reindeer.\n\nMy grandmother buys fresh vegetables at the [10] every morning.",
       "answers": {
-        "1": "C",
-        "2": "D",
-        "3": "F",
-        "4": "I",
-        "5": "H",
-        "6": "E",
-        "7": "J",
-        "8": "B",
-        "9": "A",
-        "10": "G"
+        "1": "G",
+        "2": "A",
+        "3": "J",
+        "4": "E",
+        "5": "B",
+        "6": "D",
+        "7": "F",
+        "8": "C",
+        "9": "I",
+        "10": "H"
       }
     },
     "discourse": {
       "options": [
-        "A. It has more than 90 booths selling treats and crafts.",
-        "B. That is why many visitors spend several days in Vancouver.",
-        "C. Its suspension bridge is lit up with millions of twinkling lights.",
-        "D. Vancouver is the coldest city in Canada during winter.",
-        "E. Visitors can skate on an ice arena or ride a sleigh through the forest."
+        "A. Its suspension bridge is lit up with millions of twinkling lights.",
+        "B. It has more than 90 booths selling treats and crafts.",
+        "C. Vancouver is the coldest city in Canada during winter.",
+        "D. Visitors can skate on an ice arena or ride a sleigh through the forest.",
+        "E. That is why many visitors spend several days in Vancouver."
       ],
       "paragraphs": [
         "Vancouver becomes a winter wonderland during the Christmas season.",
@@ -847,10 +847,10 @@ const MAGAZINE_UNITS_SC202512 = {
         "There are many other holiday activities in the city. [4]"
       ],
       "answers": {
-        "1": "E",
-        "2": "A",
-        "3": "C",
-        "4": "B"
+        "1": "D",
+        "2": "B",
+        "3": "A",
+        "4": "E"
       }
     },
     "reading": {
@@ -859,32 +859,32 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 1,
           "question": "What is the article mainly about?",
           "options": [
-            "A. Why Santa lives at the North Pole.",
-            "B. Christmas activities to enjoy in Vancouver.",
-            "C. How to build an ice arena.",
-            "D. The history of Canada's largest city."
+            "A. Christmas activities to enjoy in Vancouver.",
+            "B. How to build an ice arena.",
+            "C. The history of Canada's largest city.",
+            "D. Why Santa lives at the North Pole."
           ],
-          "answer": "B",
+          "answer": "A",
           "explanation": "主旨題。文章介紹溫哥華聖誕季的各種景點與活動。"
         },
         {
           "id": 2,
           "question": "What is Grouse Mountain's Christmas area also known as?",
           "options": [
-            "A. Vancouver's North Pole.",
-            "B. The Theater in the Sky.",
-            "C. Potter's Christmas Store.",
-            "D. Canyon Lights."
+            "A. Potter's Christmas Store.",
+            "B. Vancouver's North Pole.",
+            "C. Canyon Lights.",
+            "D. The Theater in the Sky."
           ],
-          "answer": "A",
+          "answer": "B",
           "explanation": "細節題。「Also known as “Vancouver’s North Pole”」。"
         },
         {
           "id": 3,
           "question": "Which of the following is TRUE about Canyon Lights?",
           "options": [
-            "A. It is an indoor thrill ride.",
-            "B. It is Canada's largest Christmas shop.",
+            "A. It is Canada's largest Christmas shop.",
+            "B. It is an indoor thrill ride.",
             "C. It is a German-inspired market.",
             "D. It is about a 15-minute drive from downtown Vancouver."
           ],
@@ -895,10 +895,10 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 4,
           "question": "What makes Soar with Santa feel realistic?",
           "options": [
-            "A. A 137-meter-long bridge.",
-            "B. Real reindeer and snow.",
+            "A. Over 50,000 items for the tree.",
+            "B. A 137-meter-long bridge.",
             "C. Motion seats, wind, mist and festive scents.",
-            "D. Over 50,000 items for the tree."
+            "D. Real reindeer and snow."
           ],
           "answer": "C",
           "explanation": "細節題。「Signature motion seats, wind, mist and festive scents all make the adventure even more realistic.」"
@@ -1106,49 +1106,49 @@ const MAGAZINE_UNITS_SC202512 = {
         "id": 1,
         "question": "Put the ______ back on the jar to keep the cookies fresh.",
         "options": [
-          "A. lip",
-          "B. lad",
-          "C. lens",
+          "A. lad",
+          "B. lens",
+          "C. lip",
           "D. lid"
         ],
         "answer": "D",
-        "explanation": "【選項解析】\n- (A) lip (n.) 嘴唇\n- (B) lad (n.) 小伙子\n- (C) lens (n.) 鏡片\n- (D) lid (n.) 蓋子 (正解)"
+        "explanation": "【選項解析】\n- (A) lad (n.) 小伙子\n- (B) lens (n.) 鏡片\n- (C) lip (n.) 嘴唇\n- (D) lid (n.) 蓋子 (正解)"
       },
       {
         "id": 2,
         "question": "This is a limited ______ of the book, with only 500 copies printed.",
         "options": [
-          "A. emotion",
-          "B. edition",
-          "C. election",
-          "D. addition"
+          "A. edition",
+          "B. election",
+          "C. addition",
+          "D. emotion"
         ],
-        "answer": "B",
-        "explanation": "【選項解析】\n- (A) emotion (n.) 情緒\n- (B) edition (n.) 版本 (正解)\n- (C) election (n.) 選舉\n- (D) addition (n.) 增加"
+        "answer": "A",
+        "explanation": "【選項解析】\n- (A) edition (n.) 版本 (正解)\n- (B) election (n.) 選舉\n- (C) addition (n.) 增加\n- (D) emotion (n.) 情緒"
       },
       {
         "id": 3,
         "question": "Old coins and stamps can be valuable ______ items.",
         "options": [
-          "A. edible",
-          "B. collectible",
-          "C. visible",
-          "D. flexible"
+          "A. visible",
+          "B. flexible",
+          "C. collectible",
+          "D. edible"
         ],
-        "answer": "B",
-        "explanation": "【選項解析】\n- (A) edible (adj.) 可食用的\n- (B) collectible (adj.) 有收藏價值的 (正解)\n- (C) visible (adj.) 看得見的\n- (D) flexible (adj.) 有彈性的"
+        "answer": "C",
+        "explanation": "【選項解析】\n- (A) visible (adj.) 看得見的\n- (B) flexible (adj.) 有彈性的\n- (C) collectible (adj.) 有收藏價值的 (正解)\n- (D) edible (adj.) 可食用的"
       },
       {
         "id": 4,
         "question": "Finishing the marathon gave him a great sense of ______.",
         "options": [
-          "A. suspicion",
-          "B. confusion",
-          "C. satisfaction",
+          "A. confusion",
+          "B. satisfaction",
+          "C. suspicion",
           "D. pollution"
         ],
-        "answer": "C",
-        "explanation": "【選項解析】\n- (A) suspicion (n.) 懷疑\n- (B) confusion (n.) 困惑\n- (C) satisfaction (n.) 滿足 (正解)\n- (D) pollution (n.) 污染"
+        "answer": "B",
+        "explanation": "【選項解析】\n- (A) confusion (n.) 困惑\n- (B) satisfaction (n.) 滿足 (正解)\n- (C) suspicion (n.) 懷疑\n- (D) pollution (n.) 污染"
       }
     ],
     "cloze": {
@@ -1159,8 +1159,8 @@ const MAGAZINE_UNITS_SC202512 = {
           "options": [
             "A. until",
             "B. unless",
-            "C. since",
-            "D. while"
+            "C. while",
+            "D. since"
           ],
           "answer": "A",
           "explanation": "until 直到…才：打開盒子之前都不知道是哪一款。"
@@ -1168,45 +1168,45 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 2,
           "options": [
-            "A. what",
-            "B. that",
-            "C. which",
-            "D. it"
+            "A. that",
+            "B. what",
+            "C. it",
+            "D. which"
           ],
-          "answer": "A",
+          "answer": "B",
           "explanation": "what 引導名詞子句，當 is 的補語，等於 the thing that。"
         },
         {
           "id": 3,
           "options": [
-            "A. Moreover",
-            "B. Therefore",
-            "C. Instead",
-            "D. However"
+            "A. Therefore",
+            "B. However",
+            "C. Moreover",
+            "D. Instead"
           ],
-          "answer": "D",
+          "answer": "B",
           "explanation": "前面說帶來喜悅，後面說花費高，語意轉折，用 However。"
         },
         {
           "id": 4,
           "options": [
-            "A. ever",
-            "B. never",
-            "C. once",
+            "A. once",
+            "B. ever",
+            "C. never",
             "D. always"
           ],
-          "answer": "C",
+          "answer": "A",
           "explanation": "more than once 不只一次。"
         },
         {
           "id": 5,
           "options": [
-            "A. spending",
+            "A. to spend",
             "B. spent",
-            "C. to spend",
+            "C. spending",
             "D. spend"
           ],
-          "answer": "A",
+          "answer": "C",
           "explanation": "be worth + V-ing 值得做…。"
         }
       ]
@@ -1224,25 +1224,25 @@ const MAGAZINE_UNITS_SC202512 = {
         "(I) purchase",
         "(J) trend"
       ],
-      "passage": "Wearing wide-leg pants is the latest fashion [1].\n\nGardening is my mother's favorite [2].\n\nThe mail carrier delivered a [3] to our door.\n\nShe bought a small plastic [4] of her favorite cartoon character.\n\nThe baby's laugh filled the room with [5].\n\nTraveling alone in Africa was an exciting [6].\n\nWe played a card [7] after dinner.\n\nHe has a large [8] of old coins.\n\nTake a deep [9] before you jump into the water.\n\nKeep the receipt in case you want to return your [10].",
+      "passage": "Traveling alone in Africa was an exciting [1].\n\nShe bought a small plastic [2] of her favorite cartoon character.\n\nThe baby's laugh filled the room with [3].\n\nThe mail carrier delivered a [4] to our door.\n\nKeep the receipt in case you want to return your [5].\n\nWearing wide-leg pants is the latest fashion [6].\n\nGardening is my mother's favorite [7].\n\nWe played a card [8] after dinner.\n\nHe has a large [9] of old coins.\n\nTake a deep [10] before you jump into the water.",
       "answers": {
-        "1": "J",
-        "2": "F",
-        "3": "H",
-        "4": "D",
-        "5": "G",
-        "6": "A",
-        "7": "E",
-        "8": "C",
-        "9": "B",
-        "10": "I"
+        "1": "A",
+        "2": "D",
+        "3": "G",
+        "4": "H",
+        "5": "I",
+        "6": "J",
+        "7": "F",
+        "8": "E",
+        "9": "C",
+        "10": "B"
       }
     },
     "discourse": {
       "options": [
-        "A. For them, the joy of finding a rare figure makes the hunt worth it.",
+        "A. For example, buyers may get the same figure more than once.",
         "B. Finding the figure they want can bring them great joy.",
-        "C. For example, buyers may get the same figure more than once.",
+        "C. For them, the joy of finding a rare figure makes the hunt worth it.",
         "D. It might be a common figure or a special edition one.",
         "E. Most stores now let buyers see the figure before paying."
       ],
@@ -1255,8 +1255,8 @@ const MAGAZINE_UNITS_SC202512 = {
       "answers": {
         "1": "D",
         "2": "B",
-        "3": "C",
-        "4": "A"
+        "3": "A",
+        "4": "C"
       }
     },
     "reading": {
@@ -1265,48 +1265,48 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 1,
           "question": "What is the article mainly about?",
           "options": [
-            "A. How blind boxes are made in factories.",
+            "A. Why blind boxes are bad for children.",
             "B. Where to sell old figures.",
-            "C. Why people enjoy blind boxes, along with their downsides.",
-            "D. Why blind boxes are bad for children."
+            "C. How blind boxes are made in factories.",
+            "D. Why people enjoy blind boxes, along with their downsides."
           ],
-          "answer": "C",
+          "answer": "D",
           "explanation": "主旨題。文章說明盲盒的魅力與這項嗜好的缺點。"
         },
         {
           "id": 2,
           "question": "What makes blind boxes exciting?",
           "options": [
-            "A. Buyers can choose the figure they want.",
+            "A. They are always very cheap.",
             "B. Every box has a rare figure.",
-            "C. Buyers don't know what's inside until they open them.",
-            "D. They are always very cheap."
+            "C. Buyers can choose the figure they want.",
+            "D. Buyers don't know what's inside until they open them."
           ],
-          "answer": "C",
+          "answer": "D",
           "explanation": "細節題。「part of the appeal is not knowing what’s inside」。"
         },
         {
           "id": 3,
           "question": "Why can the hobby become expensive?",
           "options": [
-            "A. Finding a rare item may require buying many boxes.",
-            "B. Collectors must pay to join a club.",
-            "C. The figures break easily.",
-            "D. Each box costs more than a phone."
+            "A. Each box costs more than a phone.",
+            "B. The figures break easily.",
+            "C. Finding a rare item may require buying many boxes.",
+            "D. Collectors must pay to join a club."
           ],
-          "answer": "A",
+          "answer": "C",
           "explanation": "細節題。「Finding a rare item may require buying many boxes, so it can become expensive.」"
         },
         {
           "id": 4,
           "question": "The phrase “not all fun and games” suggests that the hobby ______.",
           "options": [
-            "A. is only for children",
-            "B. is a kind of sport",
-            "C. also has some problems",
-            "D. is completely boring"
+            "A. also has some problems",
+            "B. is completely boring",
+            "C. is a kind of sport",
+            "D. is only for children"
           ],
-          "answer": "C",
+          "answer": "A",
           "explanation": "詞意推論題。這句之後提到會抽到重複款、花費高，表示這項嗜好也有缺點。"
         }
       ]
@@ -1525,48 +1525,48 @@ const MAGAZINE_UNITS_SC202512 = {
         "question": "My desk is covered in ______: papers, pens and old cups everywhere.",
         "options": [
           "A. custom",
-          "B. climate",
-          "C. clutter",
-          "D. courage"
+          "B. courage",
+          "C. climate",
+          "D. clutter"
         ],
-        "answer": "C",
-        "explanation": "【選項解析】\n- (A) custom (n.) 習俗\n- (B) climate (n.) 氣候\n- (C) clutter (n.) 雜亂的東西 (正解)\n- (D) courage (n.) 勇氣"
+        "answer": "D",
+        "explanation": "【選項解析】\n- (A) custom (n.) 習俗\n- (B) courage (n.) 勇氣\n- (C) climate (n.) 氣候\n- (D) clutter (n.) 雜亂的東西 (正解)"
       },
       {
         "id": 2,
         "question": "Getting enough sleep is ______ for good health.",
         "options": [
-          "A. curious",
-          "B. cruel",
-          "C. casual",
-          "D. crucial"
+          "A. crucial",
+          "B. curious",
+          "C. cruel",
+          "D. casual"
         ],
-        "answer": "D",
-        "explanation": "【選項解析】\n- (A) curious (adj.) 好奇的\n- (B) cruel (adj.) 殘忍的\n- (C) casual (adj.) 隨意的\n- (D) crucial (adj.) 極重要的 (正解)"
+        "answer": "A",
+        "explanation": "【選項解析】\n- (A) crucial (adj.) 極重要的 (正解)\n- (B) curious (adj.) 好奇的\n- (C) cruel (adj.) 殘忍的\n- (D) casual (adj.) 隨意的"
       },
       {
         "id": 3,
         "question": "I deleted the ______ photos so that I only had one copy of each.",
         "options": [
-          "A. dramatic",
-          "B. duplicate",
-          "C. distant",
-          "D. delicate"
+          "A. duplicate",
+          "B. dramatic",
+          "C. delicate",
+          "D. distant"
         ],
-        "answer": "B",
-        "explanation": "【選項解析】\n- (A) dramatic (adj.) 戲劇性的\n- (B) duplicate (adj.) 重複的 (正解)\n- (C) distant (adj.) 遙遠的\n- (D) delicate (adj.) 精緻的；脆弱的"
+        "answer": "A",
+        "explanation": "【選項解析】\n- (A) duplicate (adj.) 重複的 (正解)\n- (B) dramatic (adj.) 戲劇性的\n- (C) delicate (adj.) 精緻的；脆弱的\n- (D) distant (adj.) 遙遠的"
       },
       {
         "id": 4,
         "question": "My phone is out of ______, so I can't take any more pictures.",
         "options": [
-          "A. strategy",
-          "B. storage",
-          "C. structure",
-          "D. stomach"
+          "A. stomach",
+          "B. strategy",
+          "C. storage",
+          "D. structure"
         ],
-        "answer": "B",
-        "explanation": "【選項解析】\n- (A) strategy (n.) 策略\n- (B) storage (n.) 儲存空間 (正解)\n- (C) structure (n.) 結構\n- (D) stomach (n.) 胃"
+        "answer": "C",
+        "explanation": "【選項解析】\n- (A) stomach (n.) 胃\n- (B) strategy (n.) 策略\n- (C) storage (n.) 儲存空間 (正解)\n- (D) structure (n.) 結構"
       }
     ],
     "cloze": {
@@ -1575,19 +1575,19 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 1,
           "options": [
-            "A. with",
+            "A. by",
             "B. for",
-            "C. without",
-            "D. by"
+            "C. with",
+            "D. without"
           ],
-          "answer": "C",
+          "answer": "D",
           "explanation": "without + V-ing 沒有做…：保留檔案卻沒有整理。"
         },
         {
           "id": 2,
           "options": [
-            "A. for",
-            "B. at",
+            "A. at",
+            "B. for",
             "C. to",
             "D. of"
           ],
@@ -1597,34 +1597,34 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 3,
           "options": [
-            "A. after",
-            "B. into",
-            "C. off",
-            "D. over"
+            "A. off",
+            "B. after",
+            "C. over",
+            "D. into"
           ],
-          "answer": "C",
+          "answer": "A",
           "explanation": "turn off 關掉；turn over 翻轉、turn into 變成、turn after 無此用法。"
         },
         {
           "id": 4,
           "options": [
-            "A. it",
-            "B. them",
-            "C. their",
-            "D. they"
+            "A. their",
+            "B. they",
+            "C. them",
+            "D. it"
           ],
-          "answer": "B",
+          "answer": "C",
           "explanation": "代名詞受格 them 指前面的 similar pictures（複數）。"
         },
         {
           "id": 5,
           "options": [
-            "A. fewer",
-            "B. less",
-            "C. least",
-            "D. little"
+            "A. little",
+            "B. least",
+            "C. fewer",
+            "D. less"
           ],
-          "answer": "B",
+          "answer": "D",
           "explanation": "less + adj. 較不…；與 faster 對稱，表工作更快、壓力更小。fewer 修飾可數名詞。"
         }
       ]
@@ -1642,27 +1642,27 @@ const MAGAZINE_UNITS_SC202512 = {
         "(I) routine",
         "(J) system"
       ],
-      "passage": "We put all our wedding photos into an [1].\n\nI saved my report as a PDF [2].\n\nBrushing my teeth is part of my morning [3].\n\nI downloaded a new [4] that helps me learn English.\n\nA smartwatch is a small [5] that you wear on your wrist.\n\nI created a new [6] on my desktop to keep all my school files together.\n\nI sent my teacher an [7] asking about the homework.\n\nThe library uses a computer [8] to keep track of its books.\n\nBiting your nails is a bad [9].\n\nMy phone gave an [10] when the earthquake started.",
+      "passage": "I sent my teacher an [1] asking about the homework.\n\nBrushing my teeth is part of my morning [2].\n\nI created a new [3] on my desktop to keep all my school files together.\n\nMy phone gave an [4] when the earthquake started.\n\nI downloaded a new [5] that helps me learn English.\n\nI saved my report as a PDF [6].\n\nBiting your nails is a bad [7].\n\nThe library uses a computer [8] to keep track of its books.\n\nWe put all our wedding photos into an [9].\n\nA smartwatch is a small [10] that you wear on your wrist.",
       "answers": {
-        "1": "A",
-        "2": "F",
-        "3": "I",
-        "4": "C",
-        "5": "D",
-        "6": "G",
-        "7": "E",
+        "1": "E",
+        "2": "I",
+        "3": "G",
+        "4": "B",
+        "5": "C",
+        "6": "F",
+        "7": "H",
         "8": "J",
-        "9": "H",
-        "10": "B"
+        "9": "A",
+        "10": "D"
       }
     },
     "discourse": {
       "options": [
-        "A. Important files become hard to find, and our devices slow down.",
-        "B. Organize pictures into albums and put computer files into simple folders.",
+        "A. Remove unused apps and turn off alerts you don't need.",
+        "B. Buying a new phone every year is the best way to avoid clutter.",
         "C. For example, we save things because we might need them someday.",
-        "D. Buying a new phone every year is the best way to avoid clutter.",
-        "E. Remove unused apps and turn off alerts you don't need."
+        "D. Organize pictures into albums and put computer files into simple folders.",
+        "E. Important files become hard to find, and our devices slow down."
       ],
       "paragraphs": [
         "Many of us keep more digital files than we realize.",
@@ -1672,9 +1672,9 @@ const MAGAZINE_UNITS_SC202512 = {
       ],
       "answers": {
         "1": "C",
-        "2": "A",
-        "3": "E",
-        "4": "B"
+        "2": "E",
+        "3": "A",
+        "4": "D"
       }
     },
     "reading": {
@@ -1684,20 +1684,20 @@ const MAGAZINE_UNITS_SC202512 = {
           "question": "What is the article mainly about?",
           "options": [
             "A. Why people should stop using phones.",
-            "B. How digital clutter affects us and how to clean it up.",
+            "B. How to take better photos.",
             "C. The history of computers.",
-            "D. How to take better photos."
+            "D. How digital clutter affects us and how to clean it up."
           ],
-          "answer": "B",
+          "answer": "D",
           "explanation": "主旨題。文章說明數位雜亂造成的問題，以及清理手機、照片和電腦的方法。"
         },
         {
           "id": 2,
           "question": "What is digital hoarding?",
           "options": [
-            "A. Taking photos of other people.",
-            "B. Buying too many digital devices.",
-            "C. Sending too many emails.",
+            "A. Buying too many digital devices.",
+            "B. Sending too many emails.",
+            "C. Taking photos of other people.",
             "D. Keeping too many files without organizing or removing them."
           ],
           "answer": "D",
@@ -1707,12 +1707,12 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 3,
           "question": "According to the article, what is the real problem with photos?",
           "options": [
-            "A. Phones can't store photos.",
-            "B. Photos are too expensive to print.",
-            "C. People don't take time to manage them.",
-            "D. People take too few pictures."
+            "A. People don't take time to manage them.",
+            "B. People take too few pictures.",
+            "C. Photos are too expensive to print.",
+            "D. Phones can't store photos."
           ],
-          "answer": "C",
+          "answer": "A",
           "explanation": "細節題。「The problem here is not snapping too many pictures but failing to take the time to manage them.」"
         },
         {
@@ -1721,8 +1721,8 @@ const MAGAZINE_UNITS_SC202512 = {
           "options": [
             "A. Work becomes faster and less stressful.",
             "B. Devices never slow down again.",
-            "C. People can take more photos.",
-            "D. The computer gets more storage for free."
+            "C. The computer gets more storage for free.",
+            "D. People can take more photos."
           ],
           "answer": "A",
           "explanation": "細節題。「When people keep their systems organized, work becomes faster and less stressful.」"
@@ -1951,12 +1951,12 @@ const MAGAZINE_UNITS_SC202512 = {
         "question": "Bears go into ______ during the winter months.",
         "options": [
           "A. hospitality",
-          "B. hesitation",
-          "C. humidity",
+          "B. humidity",
+          "C. hesitation",
           "D. hibernation"
         ],
         "answer": "D",
-        "explanation": "【選項解析】\n- (A) hospitality (n.) 好客\n- (B) hesitation (n.) 猶豫\n- (C) humidity (n.) 濕度\n- (D) hibernation (n.) 冬眠 (正解)"
+        "explanation": "【選項解析】\n- (A) hospitality (n.) 好客\n- (B) humidity (n.) 濕度\n- (C) hesitation (n.) 猶豫\n- (D) hibernation (n.) 冬眠 (正解)"
       },
       {
         "id": 2,
@@ -1964,23 +1964,23 @@ const MAGAZINE_UNITS_SC202512 = {
         "options": [
           "A. digestion",
           "B. direction",
-          "C. division",
-          "D. decoration"
+          "C. decoration",
+          "D. division"
         ],
         "answer": "A",
-        "explanation": "【選項解析】\n- (A) digestion (n.) 消化 (正解)\n- (B) direction (n.) 方向\n- (C) division (n.) 分割\n- (D) decoration (n.) 裝飾"
+        "explanation": "【選項解析】\n- (A) digestion (n.) 消化 (正解)\n- (B) direction (n.) 方向\n- (C) decoration (n.) 裝飾\n- (D) division (n.) 分割"
       },
       {
         "id": 3,
         "question": "Everyone passed the test, with one ______: Tom, who was sick that day.",
         "options": [
-          "A. exhibition",
-          "B. exception",
-          "C. explosion",
-          "D. expedition"
+          "A. exception",
+          "B. exhibition",
+          "C. expedition",
+          "D. explosion"
         ],
-        "answer": "B",
-        "explanation": "【選項解析】\n- (A) exhibition (n.) 展覽\n- (B) exception (n.) 例外 (正解)\n- (C) explosion (n.) 爆炸\n- (D) expedition (n.) 遠征"
+        "answer": "A",
+        "explanation": "【選項解析】\n- (A) exception (n.) 例外 (正解)\n- (B) exhibition (n.) 展覽\n- (C) expedition (n.) 遠征\n- (D) explosion (n.) 爆炸"
       },
       {
         "id": 4,
@@ -2001,21 +2001,21 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 1,
           "options": [
-            "A. with",
-            "B. as",
-            "C. than",
-            "D. like"
+            "A. as",
+            "B. with",
+            "C. like",
+            "D. than"
           ],
-          "answer": "B",
+          "answer": "A",
           "explanation": "the same as… 和…一樣。"
         },
         {
           "id": 2,
           "options": [
             "A. it",
-            "B. itself",
-            "C. them",
-            "D. its"
+            "B. its",
+            "C. itself",
+            "D. them"
           ],
           "answer": "A",
           "explanation": "受格 it 指被叫醒的那隻動物（單數）；主詞是 doing so，不能用反身代名詞 itself。"
@@ -2034,20 +2034,20 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 4,
           "options": [
-            "A. although",
-            "B. because",
-            "C. unless",
-            "D. so"
+            "A. so",
+            "B. unless",
+            "C. although",
+            "D. because"
           ],
-          "answer": "B",
+          "answer": "D",
           "explanation": "because 因為：熊是例外，因為牠們的體溫只稍微變化。"
         },
         {
           "id": 5,
           "options": [
             "A. resting",
-            "B. rested",
-            "C. rests",
+            "B. rests",
+            "C. rested",
             "D. rest"
           ],
           "answer": "D",
@@ -2068,27 +2068,27 @@ const MAGAZINE_UNITS_SC202512 = {
         "(I) temperature",
         "(J) turtle"
       ],
-      "passage": "After the rain, the children's shoes were covered in [1].\n\nThe brown [2] caught a fish in the river.\n\nA [3] has a long body, sharp teeth and thick skin.\n\nThe sea [4] laid her eggs on the beach.\n\nThe rabbit hid in its underground [5].\n\nThe [6] dropped below zero last night.\n\nExercise is good for your [7].\n\nFlowers bloom and birds sing in [8].\n\nOur teacher uses a fun [9] to teach grammar.\n\nEat a good breakfast to have enough [10] for the day.",
+      "passage": "Eat a good breakfast to have enough [1] for the day.\n\nFlowers bloom and birds sing in [2].\n\nA [3] has a long body, sharp teeth and thick skin.\n\nThe sea [4] laid her eggs on the beach.\n\nThe brown [5] caught a fish in the river.\n\nExercise is good for your [6].\n\nAfter the rain, the children's shoes were covered in [7].\n\nThe rabbit hid in its underground [8].\n\nOur teacher uses a fun [9] to teach grammar.\n\nThe [10] dropped below zero last night.",
       "answers": {
-        "1": "G",
-        "2": "B",
+        "1": "E",
+        "2": "H",
         "3": "D",
         "4": "J",
-        "5": "C",
-        "6": "I",
-        "7": "F",
-        "8": "H",
+        "5": "B",
+        "6": "F",
+        "7": "G",
+        "8": "C",
         "9": "A",
-        "10": "E"
+        "10": "I"
       }
     },
     "discourse": {
       "options": [
-        "A. Their body temperature changes only a little, but other processes stop.",
+        "A. For example, crocodiles seal themselves in mud burrows during droughts.",
         "B. Some use the temperature, while others start when their food runs out.",
-        "C. For example, crocodiles seal themselves in mud burrows during droughts.",
-        "D. Humans can also hibernate if they eat enough food in autumn.",
-        "E. The animal's breathing, heart rate and body temperature all drop greatly."
+        "C. Humans can also hibernate if they eat enough food in autumn.",
+        "D. The animal's breathing, heart rate and body temperature all drop greatly.",
+        "E. Their body temperature changes only a little, but other processes stop."
       ],
       "paragraphs": [
         "In winter, many animals survive the cold through hibernation.",
@@ -2097,10 +2097,10 @@ const MAGAZINE_UNITS_SC202512 = {
         "Some animals enter a hibernation-like state in hot, dry weather. [4]"
       ],
       "answers": {
-        "1": "E",
+        "1": "D",
         "2": "B",
-        "3": "A",
-        "4": "C"
+        "3": "E",
+        "4": "A"
       }
     },
     "reading": {
@@ -2109,12 +2109,12 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 1,
           "question": "What is the article mainly about?",
           "options": [
-            "A. How hibernation works and how different animals do it.",
-            "B. Why bears sleep more than other animals.",
+            "A. The dangers of waking up early.",
+            "B. How hibernation works and how different animals do it.",
             "C. How to keep warm in winter.",
-            "D. The dangers of waking up early."
+            "D. Why bears sleep more than other animals."
           ],
-          "answer": "A",
+          "answer": "B",
           "explanation": "主旨題。文章說明冬眠與睡眠的差別，以及不同動物冬眠或類似冬眠的方式。"
         },
         {
@@ -2122,9 +2122,9 @@ const MAGAZINE_UNITS_SC202512 = {
           "question": "Why is it dangerous to wake a hibernating animal?",
           "options": [
             "A. Returning to a normal state uses so much energy that it could die.",
-            "B. It cannot see well in winter.",
-            "C. It will forget where its food is.",
-            "D. The animal will attack people."
+            "B. The animal will attack people.",
+            "C. It cannot see well in winter.",
+            "D. It will forget where its food is."
           ],
           "answer": "A",
           "explanation": "細節題。「Returning to a normal state would use so much energy that the creature could die before spring.」"
@@ -2134,23 +2134,23 @@ const MAGAZINE_UNITS_SC202512 = {
           "question": "Why are most hibernating animals small?",
           "options": [
             "A. Small animals have thicker fur.",
-            "B. Large animals have more food.",
-            "C. Small animals need more sleep.",
-            "D. Small animals can lower and raise their body temperature more easily."
+            "B. Small animals need more sleep.",
+            "C. Small animals can lower and raise their body temperature more easily.",
+            "D. Large animals have more food."
           ],
-          "answer": "D",
+          "answer": "C",
           "explanation": "細節題。「small creatures can lower and raise their body temperature more easily than large ones」。"
         },
         {
           "id": 4,
           "question": "What lesson does the writer think humans can learn?",
           "options": [
-            "A. Hard work is the only way to succeed.",
-            "B. Sometimes it is best to slow down, rest and be patient.",
-            "C. People should sleep through the winter.",
-            "D. People should eat more fat before winter."
+            "A. People should eat more fat before winter.",
+            "B. Hard work is the only way to succeed.",
+            "C. Sometimes it is best to slow down, rest and be patient.",
+            "D. People should sleep through the winter."
           ],
-          "answer": "B",
+          "answer": "C",
           "explanation": "推論題。最後一段：「sometimes the best thing to do… is to slow down, rest and be patient」。"
         }
       ]
@@ -2382,49 +2382,49 @@ const MAGAZINE_UNITS_SC202512 = {
         "id": 1,
         "question": "Many teenagers suffer from ______, especially on their faces.",
         "options": [
-          "A. acne",
-          "B. angle",
+          "A. angle",
+          "B. acne",
           "C. anchor",
           "D. arch"
         ],
-        "answer": "A",
-        "explanation": "【選項解析】\n- (A) acne (n.) 痘痘 (正解)\n- (B) angle (n.) 角度\n- (C) anchor (n.) 錨；主播\n- (D) arch (n.) 拱門"
+        "answer": "B",
+        "explanation": "【選項解析】\n- (A) angle (n.) 角度\n- (B) acne (n.) 痘痘 (正解)\n- (C) anchor (n.) 錨；主播\n- (D) arch (n.) 拱門"
       },
       {
         "id": 2,
         "question": "The doctor ______ some medicine for my cough.",
         "options": [
-          "A. pretended",
-          "B. prescribed",
-          "C. prevented",
-          "D. preserved"
+          "A. prescribed",
+          "B. prevented",
+          "C. preserved",
+          "D. pretended"
         ],
-        "answer": "B",
-        "explanation": "【選項解析】\n- (A) pretended (v.) 假裝\n- (B) prescribed (v.) 開（藥） (正解)\n- (C) prevented (v.) 預防\n- (D) preserved (v.) 保存"
+        "answer": "A",
+        "explanation": "【選項解析】\n- (A) prescribed (v.) 開（藥） (正解)\n- (B) prevented (v.) 預防\n- (C) preserved (v.) 保存\n- (D) pretended (v.) 假裝"
       },
       {
         "id": 3,
         "question": "You should see a ______ if you have a serious skin problem.",
         "options": [
-          "A. dermatologist",
-          "B. architect",
-          "C. journalist",
-          "D. dentist"
+          "A. journalist",
+          "B. dermatologist",
+          "C. dentist",
+          "D. architect"
         ],
-        "answer": "A",
-        "explanation": "【選項解析】\n- (A) dermatologist (n.) 皮膚科醫師 (正解)\n- (B) architect (n.) 建築師\n- (C) journalist (n.) 記者\n- (D) dentist (n.) 牙醫"
+        "answer": "B",
+        "explanation": "【選項解析】\n- (A) journalist (n.) 記者\n- (B) dermatologist (n.) 皮膚科醫師 (正解)\n- (C) dentist (n.) 牙醫\n- (D) architect (n.) 建築師"
       },
       {
         "id": 4,
         "question": "______ is a time of big physical and emotional changes for teenagers.",
         "options": [
-          "A. Admission",
-          "B. Adoption",
-          "C. Adolescence",
-          "D. Advertisement"
+          "A. Adoption",
+          "B. Advertisement",
+          "C. Admission",
+          "D. Adolescence"
         ],
-        "answer": "C",
-        "explanation": "【選項解析】\n- (A) Admission (n.) 入學許可\n- (B) Adoption (n.) 收養\n- (C) Adolescence (n.) 青春期 (正解)\n- (D) Advertisement (n.) 廣告"
+        "answer": "D",
+        "explanation": "【選項解析】\n- (A) Adoption (n.) 收養\n- (B) Advertisement (n.) 廣告\n- (C) Admission (n.) 入學許可\n- (D) Adolescence (n.) 青春期 (正解)"
       }
     ],
     "cloze": {
@@ -2444,31 +2444,31 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 2,
           "options": [
-            "A. on",
+            "A. away",
             "B. out",
-            "C. away",
-            "D. off"
+            "C. off",
+            "D. on"
           ],
-          "answer": "A",
+          "answer": "D",
           "explanation": "put on 塗上、擦上。"
         },
         {
           "id": 3,
           "options": [
-            "A. through",
-            "B. without",
-            "C. despite",
-            "D. besides"
+            "A. besides",
+            "B. through",
+            "C. without",
+            "D. despite"
           ],
-          "answer": "B",
+          "answer": "C",
           "explanation": "without + V-ing 沒有…：絕不要沒卸妝就睡覺。"
         },
         {
           "id": 4,
           "options": [
-            "A. suddenly",
-            "B. rarely",
-            "C. loudly",
+            "A. loudly",
+            "B. suddenly",
+            "C. rarely",
             "D. gradually"
           ],
           "answer": "D",
@@ -2477,12 +2477,12 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 5,
           "options": [
-            "A. that",
+            "A. what",
             "B. whom",
-            "C. what",
+            "C. that",
             "D. where"
           ],
-          "answer": "A",
+          "answer": "C",
           "explanation": "關係代名詞 that 指 the one，在子句中當主詞。"
         }
       ]
@@ -2500,27 +2500,27 @@ const MAGAZINE_UNITS_SC202512 = {
         "(I) sunscreen",
         "(J) trend"
       ],
-      "passage": "The ad made the false [1] that the pill could cure all diseases.\n\nShe has a popular cooking [2] on YouTube.\n\nWashing your hands is the best [3] against colds.\n\nShort videos are a growing [4] on social media.\n\nSweat comes out of your skin through a tiny [5].\n\nExercise is part of my daily [6].\n\nIf you need [7] about your skin, talk to a doctor.\n\nShe put some hand [8] on her dry skin.\n\nThe actress wore heavy [9] for the play.\n\nPut on [10] before you go to the beach.",
+      "passage": "Washing your hands is the best [1] against colds.\n\nShe put some hand [2] on her dry skin.\n\nSweat comes out of your skin through a tiny [3].\n\nShort videos are a growing [4] on social media.\n\nThe actress wore heavy [5] for the play.\n\nIf you need [6] about your skin, talk to a doctor.\n\nPut on [7] before you go to the beach.\n\nShe has a popular cooking [8] on YouTube.\n\nExercise is part of my daily [9].\n\nThe ad made the false [10] that the pill could cure all diseases.",
       "answers": {
-        "1": "C",
-        "2": "B",
-        "3": "E",
+        "1": "E",
+        "2": "D",
+        "3": "G",
         "4": "J",
-        "5": "G",
-        "6": "H",
-        "7": "A",
-        "8": "D",
-        "9": "F",
-        "10": "I"
+        "5": "F",
+        "6": "A",
+        "7": "I",
+        "8": "B",
+        "9": "H",
+        "10": "C"
       }
     },
     "discourse": {
       "options": [
-        "A. Also, never sleep with your makeup on.",
-        "B. For example, wash your face twice a day with a gentle product.",
-        "C. Teens should follow a 12-step skincare system every night.",
-        "D. Your doctor may prescribe medicine or a stronger cleanser.",
-        "E. One study found that nearly half of some TikTok videos contained false claims."
+        "A. Your doctor may prescribe medicine or a stronger cleanser.",
+        "B. One study found that nearly half of some TikTok videos contained false claims.",
+        "C. For example, wash your face twice a day with a gentle product.",
+        "D. Also, never sleep with your makeup on.",
+        "E. Teens should follow a 12-step skincare system every night."
       ],
       "paragraphs": [
         "Many teens look for skincare advice on social media.",
@@ -2529,10 +2529,10 @@ const MAGAZINE_UNITS_SC202512 = {
         "If acne appears, treat it early. [4]"
       ],
       "answers": {
-        "1": "E",
-        "2": "B",
-        "3": "A",
-        "4": "D"
+        "1": "B",
+        "2": "C",
+        "3": "D",
+        "4": "A"
       }
     },
     "reading": {
@@ -2541,21 +2541,21 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 1,
           "question": "What is the article mainly about?",
           "options": [
-            "A. Why social media is bad for teens.",
+            "A. How teens can choose safe and simple skincare habits.",
             "B. The best makeup brands for teens.",
-            "C. How to become a dermatologist.",
-            "D. How teens can choose safe and simple skincare habits."
+            "C. Why social media is bad for teens.",
+            "D. How to become a dermatologist."
           ],
-          "answer": "D",
+          "answer": "A",
           "explanation": "主旨題。文章提醒青少年辨別網路護膚資訊，並介紹簡單、有科學根據的護膚方法。"
         },
         {
           "id": 2,
           "question": "What did researchers find about some TikTok videos?",
           "options": [
-            "A. They were all made by doctors.",
+            "A. They helped reduce acne by 30 percent.",
             "B. Nearly half of them contained false claims.",
-            "C. They helped reduce acne by 30 percent.",
+            "C. They were all made by doctors.",
             "D. They were too long to watch."
           ],
           "answer": "B",
@@ -2565,24 +2565,24 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 3,
           "question": "According to Nanette Silverberg, what can washing your face twice a day do?",
           "options": [
-            "A. Reduce acne by up to 30 percent.",
-            "B. Stop your skin from sweating.",
-            "C. Replace the need for sunscreen.",
-            "D. Make your skin look older."
+            "A. Stop your skin from sweating.",
+            "B. Reduce acne by up to 30 percent.",
+            "C. Make your skin look older.",
+            "D. Replace the need for sunscreen."
           ],
-          "answer": "A",
+          "answer": "B",
           "explanation": "細節題。「this can reduce acne by up to 30 percent」。"
         },
         {
           "id": 4,
           "question": "What does “taken with a grain of salt” mean?",
           "options": [
-            "A. Followed carefully.",
-            "B. Shared with friends.",
-            "C. Eaten with food.",
-            "D. Not completely believed."
+            "A. Eaten with food.",
+            "B. Followed carefully.",
+            "C. Not completely believed.",
+            "D. Shared with friends."
           ],
-          "answer": "D",
+          "answer": "C",
           "explanation": "詞意推論題。take…with a grain of salt 表示對某事半信半疑、不全然相信。"
         }
       ]
@@ -2807,24 +2807,24 @@ const MAGAZINE_UNITS_SC202512 = {
         "question": "The video of the dancing dog went ______ and got millions of views.",
         "options": [
           "A. vivid",
-          "B. vital",
+          "B. viral",
           "C. vocal",
-          "D. viral"
+          "D. vital"
         ],
-        "answer": "D",
-        "explanation": "【選項解析】\n- (A) vivid (adj.) 生動的\n- (B) vital (adj.) 極重要的\n- (C) vocal (adj.) 聲音的\n- (D) viral (adj.) 爆紅的 (正解)"
+        "answer": "B",
+        "explanation": "【選項解析】\n- (A) vivid (adj.) 生動的\n- (B) viral (adj.) 爆紅的 (正解)\n- (C) vocal (adj.) 聲音的\n- (D) vital (adj.) 極重要的"
       },
       {
         "id": 3,
         "question": "The free gift is just a ______ to get people to buy the product.",
         "options": [
-          "A. grudge",
-          "B. garment",
-          "C. gimmick",
+          "A. gimmick",
+          "B. grudge",
+          "C. garment",
           "D. glimpse"
         ],
-        "answer": "C",
-        "explanation": "【選項解析】\n- (A) grudge (n.) 怨恨\n- (B) garment (n.) 衣服\n- (C) gimmick (n.) 噱頭 (正解)\n- (D) glimpse (n.) 一瞥"
+        "answer": "A",
+        "explanation": "【選項解析】\n- (A) gimmick (n.) 噱頭 (正解)\n- (B) grudge (n.) 怨恨\n- (C) garment (n.) 衣服\n- (D) glimpse (n.) 一瞥"
       },
       {
         "id": 4,
@@ -2832,11 +2832,11 @@ const MAGAZINE_UNITS_SC202512 = {
         "options": [
           "A. consideration",
           "B. concentration",
-          "C. collaboration",
-          "D. celebration"
+          "C. celebration",
+          "D. collaboration"
         ],
-        "answer": "C",
-        "explanation": "【選項解析】\n- (A) consideration (n.) 考慮\n- (B) concentration (n.) 專注\n- (C) collaboration (n.) 合作 (正解)\n- (D) celebration (n.) 慶祝"
+        "answer": "D",
+        "explanation": "【選項解析】\n- (A) consideration (n.) 考慮\n- (B) concentration (n.) 專注\n- (C) celebration (n.) 慶祝\n- (D) collaboration (n.) 合作 (正解)"
       }
     ],
     "cloze": {
@@ -2856,45 +2856,45 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 2,
           "options": [
-            "A. for",
-            "B. with",
+            "A. with",
+            "B. into",
             "C. at",
-            "D. into"
+            "D. for"
           ],
-          "answer": "B",
+          "answer": "A",
           "explanation": "experiment with… 實驗、嘗試…。"
         },
         {
           "id": 3,
           "options": [
-            "A. in which",
-            "B. what",
-            "C. that",
-            "D. which"
+            "A. which",
+            "B. that",
+            "C. in which",
+            "D. what"
           ],
-          "answer": "A",
+          "answer": "C",
           "explanation": "關係子句 thousands of fans sing together 是完整句子，需要「介系詞 + which」：in which = where。"
         },
         {
           "id": 4,
           "options": [
             "A. until",
-            "B. because",
-            "C. although",
-            "D. unless"
+            "B. unless",
+            "C. because",
+            "D. although"
           ],
-          "answer": "B",
+          "answer": "C",
           "explanation": "because 因為：團體歌唱會產生催產素，所以讓人感覺更有連結。"
         },
         {
           "id": 5,
           "options": [
             "A. inspire",
-            "B. inspiring",
-            "C. inspiration",
-            "D. inspired"
+            "B. inspired",
+            "C. inspiring",
+            "D. inspiration"
           ],
-          "answer": "D",
+          "answer": "B",
           "explanation": "feel + adj.；人「感到受啟發」用過去分詞 inspired，與 happy 對等。"
         }
       ]
@@ -2912,27 +2912,27 @@ const MAGAZINE_UNITS_SC202512 = {
         "(I) piano",
         "(J) volume"
       ],
-      "passage": "She spent her [1] on a farm in the countryside.\n\nHe sings in the church [2] every Sunday.\n\nHorror is my least favorite movie [3].\n\nThe kids were full of [4] after eating so much sugar.\n\nPlease turn down the [5]; the music is too loud.\n\nOut of [6], the cat opened the box to see what was inside.\n\nWe bought tickets for the rock [7] next month.\n\nThe [8] cheered when the band came on stage.\n\nCooking is her real [9]; she spends every weekend trying new recipes.\n\nMy sister practices the [10] for an hour every day.",
+      "passage": "My sister practices the [1] for an hour every day.\n\nShe spent her [2] on a farm in the countryside.\n\nWe bought tickets for the rock [3] next month.\n\nHorror is my least favorite movie [4].\n\nThe [5] cheered when the band came on stage.\n\nHe sings in the church [6] every Sunday.\n\nCooking is her real [7]; she spends every weekend trying new recipes.\n\nPlease turn down the [8]; the music is too loud.\n\nThe kids were full of [9] after eating so much sugar.\n\nOut of [10], the cat opened the box to see what was inside.",
       "answers": {
-        "1": "B",
-        "2": "C",
-        "3": "G",
-        "4": "F",
-        "5": "J",
-        "6": "E",
-        "7": "D",
-        "8": "A",
-        "9": "H",
-        "10": "I"
+        "1": "I",
+        "2": "B",
+        "3": "D",
+        "4": "G",
+        "5": "A",
+        "6": "C",
+        "7": "H",
+        "8": "J",
+        "9": "F",
+        "10": "E"
       }
     },
     "discourse": {
       "options": [
-        "A. He stopped making music after he left London.",
+        "A. Since then, he has won seven Grammy Awards.",
         "B. At his concerts, he conducts thousands of fans as they sing.",
         "C. His family often played music together in jam sessions.",
-        "D. Since then, he has won seven Grammy Awards.",
-        "E. Singing together can increase feelings of belonging and trust."
+        "D. Singing together can increase feelings of belonging and trust.",
+        "E. He stopped making music after he left London."
       ],
       "paragraphs": [
         "Jacob Collier is a musician known for his colorful style and energy.",
@@ -2942,9 +2942,9 @@ const MAGAZINE_UNITS_SC202512 = {
       ],
       "answers": {
         "1": "C",
-        "2": "D",
+        "2": "A",
         "3": "B",
-        "4": "E"
+        "4": "D"
       }
     },
     "reading": {
@@ -2954,47 +2954,47 @@ const MAGAZINE_UNITS_SC202512 = {
           "question": "What is the article mainly about?",
           "options": [
             "A. The history of Bach's music.",
-            "B. How to become a famous singer on YouTube.",
-            "C. A musician who connects people through music and group singing.",
+            "B. A musician who connects people through music and group singing.",
+            "C. How to become a famous singer on YouTube.",
             "D. Why concerts are too expensive."
           ],
-          "answer": "C",
+          "answer": "B",
           "explanation": "主旨題。文章介紹雅各‧柯里耶的成長、音樂風格，以及他用觀眾合唱連結人心。"
         },
         {
           "id": 2,
           "question": "How did Collier first gain attention?",
           "options": [
-            "A. Through music he recorded alone in his bedroom.",
+            "A. By singing in operas.",
             "B. By teaching at the Royal Academy of Music.",
             "C. By winning a talent show.",
-            "D. By singing in operas."
+            "D. Through music he recorded alone in his bedroom."
           ],
-          "answer": "A",
+          "answer": "D",
           "explanation": "細節題。「he first gained attention for music recorded alone in his bedroom」。"
         },
         {
           "id": 3,
           "question": "What is oxytocin?",
           "options": [
-            "A. A type of choir.",
-            "B. A hormone linked to trust and bonding.",
-            "C. A medicine for the voice.",
-            "D. A kind of musical instrument."
+            "A. A kind of musical instrument.",
+            "B. A medicine for the voice.",
+            "C. A hormone linked to trust and bonding.",
+            "D. A type of choir."
           ],
-          "answer": "B",
+          "answer": "C",
           "explanation": "細節題。「oxytocin, a hormone associated with trust and bonding」。"
         },
         {
           "id": 4,
           "question": "Why do people love Collier's concerts?",
           "options": [
-            "A. He turns the audience into active participants.",
+            "A. He only plays Bach's music.",
             "B. He never talks to the audience.",
-            "C. The tickets are free.",
-            "D. He only plays Bach's music."
+            "C. He turns the audience into active participants.",
+            "D. The tickets are free."
           ],
-          "answer": "A",
+          "answer": "C",
           "explanation": "推論題。「turning passive listeners into active participants as if they were giving the concert」。"
         }
       ]
@@ -3194,49 +3194,49 @@ const MAGAZINE_UNITS_SC202512 = {
         "id": 1,
         "question": "In most fairy tales, the hero always beats the ______.",
         "options": [
-          "A. villain",
-          "B. volunteer",
-          "C. village",
-          "D. vitamin"
+          "A. village",
+          "B. vitamin",
+          "C. villain",
+          "D. volunteer"
         ],
-        "answer": "A",
-        "explanation": "【選項解析】\n- (A) villain (n.) 反派 (正解)\n- (B) volunteer (n.) 志工\n- (C) village (n.) 村莊\n- (D) vitamin (n.) 維他命"
+        "answer": "C",
+        "explanation": "【選項解析】\n- (A) village (n.) 村莊\n- (B) vitamin (n.) 維他命\n- (C) villain (n.) 反派 (正解)\n- (D) volunteer (n.) 志工"
       },
       {
         "id": 2,
         "question": "The ______ of the movie was so confusing that I couldn't follow the story.",
         "options": [
-          "A. plant",
-          "B. pilot",
+          "A. pilot",
+          "B. plant",
           "C. pole",
           "D. plot"
         ],
         "answer": "D",
-        "explanation": "【選項解析】\n- (A) plant (n.) 植物\n- (B) pilot (n.) 飛行員\n- (C) pole (n.) 竿子\n- (D) plot (n.) 情節 (正解)"
+        "explanation": "【選項解析】\n- (A) pilot (n.) 飛行員\n- (B) plant (n.) 植物\n- (C) pole (n.) 竿子\n- (D) plot (n.) 情節 (正解)"
       },
       {
         "id": 3,
         "question": "Our team worked hard to ______ last year's champions.",
         "options": [
-          "A. defeat",
+          "A. decline",
           "B. depart",
-          "C. decline",
-          "D. delete"
+          "C. delete",
+          "D. defeat"
         ],
-        "answer": "A",
-        "explanation": "【選項解析】\n- (A) defeat (v.) 打敗 (正解)\n- (B) depart (v.) 出發\n- (C) decline (v.) 下降；婉拒\n- (D) delete (v.) 刪除"
+        "answer": "D",
+        "explanation": "【選項解析】\n- (A) decline (v.) 下降；婉拒\n- (B) depart (v.) 出發\n- (C) delete (v.) 刪除\n- (D) defeat (v.) 打敗 (正解)"
       },
       {
         "id": 4,
         "question": "The song sounds ______, but I can't remember where I heard it.",
         "options": [
-          "A. familiar",
-          "B. frequent",
+          "A. furious",
+          "B. familiar",
           "C. fertile",
-          "D. furious"
+          "D. frequent"
         ],
-        "answer": "A",
-        "explanation": "【選項解析】\n- (A) familiar (adj.) 熟悉的 (正解)\n- (B) frequent (adj.) 頻繁的\n- (C) fertile (adj.) 肥沃的\n- (D) furious (adj.) 憤怒的"
+        "answer": "B",
+        "explanation": "【選項解析】\n- (A) furious (adj.) 憤怒的\n- (B) familiar (adj.) 熟悉的 (正解)\n- (C) fertile (adj.) 肥沃的\n- (D) frequent (adj.) 頻繁的"
       }
     ],
     "cloze": {
@@ -3245,8 +3245,8 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 1,
           "options": [
-            "A. off",
-            "B. up",
+            "A. up",
+            "B. off",
             "C. down",
             "D. out"
           ],
@@ -3256,10 +3256,10 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 2,
           "options": [
-            "A. includes",
-            "B. include",
+            "A. included",
+            "B. includes",
             "C. including",
-            "D. included"
+            "D. include"
           ],
           "answer": "C",
           "explanation": "including 包括，後接名詞舉例。"
@@ -3269,32 +3269,32 @@ const MAGAZINE_UNITS_SC202512 = {
           "options": [
             "A. in spite of",
             "B. as well as",
-            "C. because of",
-            "D. instead of"
+            "C. instead of",
+            "D. because of"
           ],
-          "answer": "D",
+          "answer": "C",
           "explanation": "instead of 而不是：演毀滅博士而不是鋼鐵人。"
         },
         {
           "id": 4,
           "options": [
-            "A. what",
-            "B. which",
-            "C. why",
-            "D. who"
+            "A. which",
+            "B. who",
+            "C. what",
+            "D. why"
           ],
-          "answer": "C",
+          "answer": "D",
           "explanation": "explain 後接名詞子句；說明「為什麼」兩個角色長得像，用 why。"
         },
         {
           "id": 5,
           "options": [
-            "A. which",
+            "A. what",
             "B. that",
             "C. whom",
-            "D. what"
+            "D. which"
           ],
-          "answer": "D",
+          "answer": "A",
           "explanation": "what 引導名詞子句並在子句中當主詞：會發生什麼事。"
         }
       ]
@@ -3312,27 +3312,27 @@ const MAGAZINE_UNITS_SC202512 = {
         "(I) theater",
         "(J) world"
       ],
-      "passage": "We threw a [1] party for Dad's birthday.\n\nThe firefighter became a [2] after saving the children.\n\nShe wants to travel around the [3] someday.\n\nThe [4] laughed at every joke the comedian told.\n\nHow the thief got into the house is still a [5].\n\nI've seen her [6] before, but I don't know her name.\n\nAstronauts spend months living in [7].\n\nMany soldiers died in the [8].\n\nThe movie [9] was packed on opening night.\n\nShe is the captain of our volleyball [10].",
+      "passage": "The movie [1] was packed on opening night.\n\nI've seen her [2] before, but I don't know her name.\n\nThe firefighter became a [3] after saving the children.\n\nShe wants to travel around the [4] someday.\n\nAstronauts spend months living in [5].\n\nShe is the captain of our volleyball [6].\n\nWe threw a [7] party for Dad's birthday.\n\nMany soldiers died in the [8].\n\nHow the thief got into the house is still a [9].\n\nThe [10] laughed at every joke the comedian told.",
       "answers": {
-        "1": "G",
-        "2": "D",
-        "3": "J",
-        "4": "A",
-        "5": "E",
-        "6": "C",
-        "7": "F",
+        "1": "I",
+        "2": "C",
+        "3": "D",
+        "4": "J",
+        "5": "F",
+        "6": "H",
+        "7": "G",
         "8": "B",
-        "9": "I",
-        "10": "H"
+        "9": "E",
+        "10": "A"
       }
     },
     "discourse": {
       "options": [
         "A. This mystery has kept fans excited for months.",
-        "B. What we do know is that the heroes must unite to defeat Doctor Doom.",
+        "B. However, he will play Doctor Doom instead of Iron Man.",
         "C. In it, Doctor Doom becomes the MCU's newest villain.",
-        "D. However, he will play Doctor Doom instead of Iron Man.",
-        "E. Iron Man will be the leader of the Fantastic Four."
+        "D. Iron Man will be the leader of the Fantastic Four.",
+        "E. What we do know is that the heroes must unite to defeat Doctor Doom."
       ],
       "paragraphs": [
         "The Marvel Cinematic Universe has taken audiences on many adventures.",
@@ -3342,9 +3342,9 @@ const MAGAZINE_UNITS_SC202512 = {
       ],
       "answers": {
         "1": "C",
-        "2": "D",
+        "2": "B",
         "3": "A",
-        "4": "B"
+        "4": "E"
       }
     },
     "reading": {
@@ -3353,24 +3353,24 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 1,
           "question": "What is the article mainly about?",
           "options": [
-            "A. The life of Robert Downey Jr.",
-            "B. A new Avengers movie and its surprises.",
-            "C. How Marvel makes special effects.",
-            "D. Why fans dislike superhero movies."
+            "A. How Marvel makes special effects.",
+            "B. Why fans dislike superhero movies.",
+            "C. The life of Robert Downey Jr.",
+            "D. A new Avengers movie and its surprises."
           ],
-          "answer": "B",
+          "answer": "D",
           "explanation": "主旨題。文章介紹新片《復仇者聯盟：毀滅日》的角色與驚喜。"
         },
         {
           "id": 2,
           "question": "Who will Robert Downey Jr. play in the new film?",
           "options": [
-            "A. Captain America.",
-            "B. Iron Man.",
-            "C. Thor.",
-            "D. Victor von Doom."
+            "A. Thor.",
+            "B. Victor von Doom.",
+            "C. Captain America.",
+            "D. Iron Man."
           ],
-          "answer": "D",
+          "answer": "B",
           "explanation": "細節題。「he won’t be Iron Man; instead, he will play the evil Victor von Doom」。"
         },
         {
@@ -3378,23 +3378,23 @@ const MAGAZINE_UNITS_SC202512 = {
           "question": "What does “under wraps” mean?",
           "options": [
             "A. Wrapped as gifts.",
-            "B. Kept secret.",
-            "C. Already finished.",
-            "D. Shown on TV."
+            "B. Shown on TV.",
+            "C. Kept secret.",
+            "D. Already finished."
           ],
-          "answer": "B",
+          "answer": "C",
           "explanation": "詞意推論題。under wraps 指保密、尚未公開。"
         },
         {
           "id": 4,
           "question": "Which of the following is TRUE?",
           "options": [
-            "A. Some of the heroes have never worked together before.",
-            "B. Doctor Doom is a hero in the film.",
+            "A. Doctor Doom is a hero in the film.",
+            "B. Some of the heroes have never worked together before.",
             "C. The Fantastic Four will not appear.",
             "D. The movie came out last year."
           ],
-          "answer": "A",
+          "answer": "B",
           "explanation": "細節題。「Many of these heroes have never worked together before」。"
         }
       ]
@@ -3716,49 +3716,49 @@ const MAGAZINE_UNITS_SC202512 = {
         "id": 1,
         "question": "The team's ______ is a big friendly bear that dances at every game.",
         "options": [
-          "A. mansion",
-          "B. mattress",
+          "A. mattress",
+          "B. mansion",
           "C. mascot",
           "D. margin"
         ],
         "answer": "C",
-        "explanation": "【選項解析】\n- (A) mansion (n.) 豪宅\n- (B) mattress (n.) 床墊\n- (C) mascot (n.) 吉祥物 (正解)\n- (D) margin (n.) 邊緣"
+        "explanation": "【選項解析】\n- (A) mattress (n.) 床墊\n- (B) mansion (n.) 豪宅\n- (C) mascot (n.) 吉祥物 (正解)\n- (D) margin (n.) 邊緣"
       },
       {
         "id": 2,
         "question": "She wore a pirate ______ to the Halloween party.",
         "options": [
-          "A. courtesy",
-          "B. custom",
-          "C. column",
-          "D. costume"
+          "A. costume",
+          "B. courtesy",
+          "C. custom",
+          "D. column"
         ],
-        "answer": "D",
-        "explanation": "【選項解析】\n- (A) courtesy (n.) 禮貌\n- (B) custom (n.) 習俗\n- (C) column (n.) 專欄；柱子\n- (D) costume (n.) 服裝 (正解)"
+        "answer": "A",
+        "explanation": "【選項解析】\n- (A) costume (n.) 服裝 (正解)\n- (B) courtesy (n.) 禮貌\n- (C) custom (n.) 習俗\n- (D) column (n.) 專欄；柱子"
       },
       {
         "id": 3,
         "question": "The actors had a final ______ the night before the show.",
         "options": [
           "A. refusal",
-          "B. renewal",
-          "C. rehearsal",
-          "D. removal"
+          "B. removal",
+          "C. renewal",
+          "D. rehearsal"
         ],
-        "answer": "C",
-        "explanation": "【選項解析】\n- (A) refusal (n.) 拒絕\n- (B) renewal (n.) 更新\n- (C) rehearsal (n.) 排練 (正解)\n- (D) removal (n.) 移除"
+        "answer": "D",
+        "explanation": "【選項解析】\n- (A) refusal (n.) 拒絕\n- (B) removal (n.) 移除\n- (C) renewal (n.) 更新\n- (D) rehearsal (n.) 排練 (正解)"
       },
       {
         "id": 4,
         "question": "He has an ______ plan to start his own company by age 25.",
         "options": [
-          "A. ambitious",
-          "B. allergic",
-          "C. ancient",
-          "D. absent"
+          "A. allergic",
+          "B. ambitious",
+          "C. absent",
+          "D. ancient"
         ],
-        "answer": "A",
-        "explanation": "【選項解析】\n- (A) ambitious (adj.) 有野心的 (正解)\n- (B) allergic (adj.) 過敏的\n- (C) ancient (adj.) 古老的\n- (D) absent (adj.) 缺席的"
+        "answer": "B",
+        "explanation": "【選項解析】\n- (A) allergic (adj.) 過敏的\n- (B) ambitious (adj.) 有野心的 (正解)\n- (C) absent (adj.) 缺席的\n- (D) ancient (adj.) 古老的"
       }
     ],
     "cloze": {
@@ -3767,12 +3767,12 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 1,
           "options": [
-            "A. since",
-            "B. during",
+            "A. during",
+            "B. before",
             "C. after",
-            "D. before"
+            "D. since"
           ],
-          "answer": "D",
+          "answer": "B",
           "explanation": "two days before… 在…的前兩天；故事中吉祥物在精神週之前就不見了。"
         },
         {
@@ -3780,19 +3780,19 @@ const MAGAZINE_UNITS_SC202512 = {
           "options": [
             "A. at",
             "B. by",
-            "C. for",
-            "D. with"
+            "C. with",
+            "D. for"
           ],
-          "answer": "C",
+          "answer": "D",
           "explanation": "sign in for rehearsal 登記進來排練；for 表目的。"
         },
         {
           "id": 3,
           "options": [
             "A. on",
-            "B. in",
-            "C. at",
-            "D. by"
+            "B. at",
+            "C. by",
+            "D. in"
           ],
           "answer": "A",
           "explanation": "照片貼「在」置物櫃表面上，用 on。"
@@ -3800,20 +3800,20 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 4,
           "options": [
-            "A. or",
+            "A. and",
             "B. so",
-            "C. but",
-            "D. and"
+            "C. or",
+            "D. but"
           ],
-          "answer": "D",
+          "answer": "A",
           "explanation": "and 連接 wearing 與 livestreaming 兩個同時進行的動作。"
         },
         {
           "id": 5,
           "options": [
             "A. from",
-            "B. by",
-            "C. for",
+            "B. for",
+            "C. by",
             "D. with"
           ],
           "answer": "D",
@@ -3834,27 +3834,27 @@ const MAGAZINE_UNITS_SC202512 = {
         "(I) speaker",
         "(J) website"
       ],
-      "passage": "We have PE class in the [1] when it rains.\n\nThe [2] rose and the play began.\n\nA white [3] floated down from the bird's nest.\n\nAn [4] can turn its head almost all the way around.\n\nShe was elected [5] of the student council.\n\nHang your jacket in the [6] by the door.\n\nYou can buy tickets on the museum's [7].\n\nConnect your phone to the [8] so everyone can hear the music.\n\nThe police found a [9] that helped solve the crime.\n\nStudents cheered loudly at the pep [10] before the big game.",
+      "passage": "The [1] rose and the play began.\n\nWe have PE class in the [2] when it rains.\n\nAn [3] can turn its head almost all the way around.\n\nShe was elected [4] of the student council.\n\nHang your jacket in the [5] by the door.\n\nA white [6] floated down from the bird's nest.\n\nThe police found a [7] that helped solve the crime.\n\nStudents cheered loudly at the pep [8] before the big game.\n\nConnect your phone to the [9] so everyone can hear the music.\n\nYou can buy tickets on the museum's [10].",
       "answers": {
-        "1": "E",
-        "2": "C",
-        "3": "D",
-        "4": "F",
-        "5": "G",
-        "6": "A",
-        "7": "J",
-        "8": "I",
-        "9": "B",
-        "10": "H"
+        "1": "C",
+        "2": "E",
+        "3": "F",
+        "4": "G",
+        "5": "A",
+        "6": "D",
+        "7": "B",
+        "8": "H",
+        "9": "I",
+        "10": "J"
       }
     },
     "discourse": {
       "options": [
         "A. Photos of Hoots with a QR code were posted on the lockers.",
-        "B. They found a trail of tiny feathers near the storage closet.",
+        "B. There they found Mason Liu wearing the Hoots head and livestreaming.",
         "C. The vice principal admitted that he had hidden the costume.",
-        "D. However, Spirit Week had record attendance, and Hoots returned to the stage.",
-        "E. There they found Mason Liu wearing the Hoots head and livestreaming."
+        "D. They found a trail of tiny feathers near the storage closet.",
+        "E. However, Spirit Week had record attendance, and Hoots returned to the stage."
       ],
       "paragraphs": [
         "Hoots, the school's owl-mascot costume, went missing before Spirit Week.",
@@ -3863,10 +3863,10 @@ const MAGAZINE_UNITS_SC202512 = {
         "In the end, Mason's part in the pep rally was cancelled. [4]"
       ],
       "answers": {
-        "1": "B",
+        "1": "D",
         "2": "A",
-        "3": "E",
-        "4": "D"
+        "3": "B",
+        "4": "E"
       }
     },
     "reading": {
@@ -3875,36 +3875,36 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 1,
           "question": "What is the story mainly about?",
           "options": [
-            "A. Two students solve the mystery of a missing mascot costume.",
-            "B. How to make an owl costume.",
-            "C. A school election with real birds.",
-            "D. Why Spirit Week was cancelled."
+            "A. A school election with real birds.",
+            "B. Why Spirit Week was cancelled.",
+            "C. How to make an owl costume.",
+            "D. Two students solve the mystery of a missing mascot costume."
           ],
-          "answer": "A",
+          "answer": "D",
           "explanation": "主旨題。艾薇和迪恩循著線索，找出吉祥物裝失蹤的真相。"
         },
         {
           "id": 2,
           "question": "Where was Hoots kept before it went missing?",
           "options": [
-            "A. In the janitor's office.",
-            "B. In a storage closet under the stage in the gym.",
-            "C. In the green room.",
-            "D. In the library."
+            "A. In a storage closet under the stage in the gym.",
+            "B. In the library.",
+            "C. In the janitor's office.",
+            "D. In the green room."
           ],
-          "answer": "B",
+          "answer": "A",
           "explanation": "細節題。「had vanished from the storage closet under the stage in the gym」。"
         },
         {
           "id": 3,
           "question": "What did the QR code link to?",
           "options": [
-            "A. The janitor's logbook.",
+            "A. A video of the cheer team.",
             "B. The school's official website.",
-            "C. A video of the cheer team.",
-            "D. A parody campaign page."
+            "C. A parody campaign page.",
+            "D. The janitor's logbook."
           ],
-          "answer": "D",
+          "answer": "C",
           "explanation": "細節題。「It links to a parody campaign page … hoots4change.com.」"
         },
         {
@@ -3913,8 +3913,8 @@ const MAGAZINE_UNITS_SC202512 = {
           "options": [
             "A. He wanted Hoots to have a voice and be noticed.",
             "B. He wanted to sell the costume.",
-            "C. He was the student council president.",
-            "D. He hated Spirit Week."
+            "C. He hated Spirit Week.",
+            "D. He was the student council president."
           ],
           "answer": "A",
           "explanation": "推論題。梅森說「I gave him a voice!… For too long, I danced in silence!」，可見他想讓吉祥物被看見、有發言權。"
@@ -4122,49 +4122,49 @@ const MAGAZINE_UNITS_SC202512 = {
         "id": 1,
         "question": "She wore a gold ______ around her neck.",
         "options": [
-          "A. bracelet",
-          "B. anklet",
-          "C. necklace",
+          "A. anklet",
+          "B. necklace",
+          "C. bracelet",
           "D. earring"
         ],
-        "answer": "C",
-        "explanation": "【選項解析】\n- (A) bracelet (n.) 手環\n- (B) anklet (n.) 腳鍊\n- (C) necklace (n.) 項鍊 (正解)\n- (D) earring (n.) 耳環"
+        "answer": "B",
+        "explanation": "【選項解析】\n- (A) anklet (n.) 腳鍊\n- (B) necklace (n.) 項鍊 (正解)\n- (C) bracelet (n.) 手環\n- (D) earring (n.) 耳環"
       },
       {
         "id": 2,
         "question": "Read the ______ carefully before you use the machine.",
         "options": [
-          "A. inspections",
-          "B. instructions",
+          "A. intentions",
+          "B. inspections",
           "C. institutions",
-          "D. intentions"
+          "D. instructions"
         ],
-        "answer": "B",
-        "explanation": "【選項解析】\n- (A) inspections (n.) 檢查\n- (B) instructions (n.) 說明 (正解)\n- (C) institutions (n.) 機構\n- (D) intentions (n.) 意圖"
+        "answer": "D",
+        "explanation": "【選項解析】\n- (A) intentions (n.) 意圖\n- (B) inspections (n.) 檢查\n- (C) institutions (n.) 機構\n- (D) instructions (n.) 說明 (正解)"
       },
       {
         "id": 3,
         "question": "Out of ______, he opened the mysterious box.",
         "options": [
-          "A. currency",
-          "B. custody",
-          "C. cruelty",
-          "D. curiosity"
+          "A. custody",
+          "B. cruelty",
+          "C. curiosity",
+          "D. currency"
         ],
-        "answer": "D",
-        "explanation": "【選項解析】\n- (A) currency (n.) 貨幣\n- (B) custody (n.) 監護權\n- (C) cruelty (n.) 殘忍\n- (D) curiosity (n.) 好奇心 (正解)"
+        "answer": "C",
+        "explanation": "【選項解析】\n- (A) custody (n.) 監護權\n- (B) cruelty (n.) 殘忍\n- (C) curiosity (n.) 好奇心 (正解)\n- (D) currency (n.) 貨幣"
       },
       {
         "id": 4,
         "question": "It's wise to ______ money in your education.",
         "options": [
-          "A. invade",
-          "B. invite",
-          "C. invest",
-          "D. invent"
+          "A. invite",
+          "B. invade",
+          "C. invent",
+          "D. invest"
         ],
-        "answer": "C",
-        "explanation": "【選項解析】\n- (A) invade (v.) 入侵\n- (B) invite (v.) 邀請\n- (C) invest (v.) 投資 (正解)\n- (D) invent (v.) 發明"
+        "answer": "D",
+        "explanation": "【選項解析】\n- (A) invite (v.) 邀請\n- (B) invade (v.) 入侵\n- (C) invent (v.) 發明\n- (D) invest (v.) 投資 (正解)"
       }
     ],
     "cloze": {
@@ -4173,56 +4173,56 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 1,
           "options": [
-            "A. Therefore",
-            "B. However",
-            "C. Besides",
-            "D. Instead"
+            "A. Instead",
+            "B. Therefore",
+            "C. However",
+            "D. Besides"
           ],
-          "answer": "B",
+          "answer": "C",
           "explanation": "想自己動手做，但開始很難，語意轉折，用 However。"
         },
         {
           "id": 2,
           "options": [
             "A. to offer",
-            "B. offer",
-            "C. offering",
-            "D. offered"
+            "B. offering",
+            "C. offered",
+            "D. offer"
           ],
-          "answer": "C",
+          "answer": "B",
           "explanation": "介系詞 by 後接動名詞：by + V-ing 藉由…。"
         },
         {
           "id": 3,
           "options": [
-            "A. mud",
-            "B. mold",
-            "C. mode",
-            "D. mood"
+            "A. mood",
+            "B. mode",
+            "C. mud",
+            "D. mold"
           ],
-          "answer": "D",
+          "answer": "A",
           "explanation": "improve one’s mood 改善心情；mode 模式、mud 泥巴、mold 黴菌。"
         },
         {
           "id": 4,
           "options": [
-            "A. supports",
-            "B. supplies",
-            "C. surprises",
-            "D. suppliers"
+            "A. supplies",
+            "B. suppliers",
+            "C. supports",
+            "D. surprises"
           ],
-          "answer": "B",
+          "answer": "A",
           "explanation": "supplies 用品、材料；buy your own supplies 買自己的材料。"
         },
         {
           "id": 5,
           "options": [
-            "A. tie",
-            "B. trip",
-            "C. trick",
-            "D. try"
+            "A. trick",
+            "B. try",
+            "C. trip",
+            "D. tie"
           ],
-          "answer": "D",
+          "answer": "B",
           "explanation": "give it a try 試試看。"
         }
       ]
@@ -4240,27 +4240,27 @@ const MAGAZINE_UNITS_SC202512 = {
         "(I) stress",
         "(J) tool"
       ],
-      "passage": "I had a steamed pork [1] for breakfast.\n\nWould you like a cold [2] after your run?\n\nExercise is a great way to reduce [3].\n\nShe lit a [4] on the birthday cake.\n\nLet's meet at the [5] on the corner for coffee.\n\nHe gave her a diamond [6] when he asked her to marry him.\n\nDark clouds are a [7] that it will rain soon.\n\nI received an [8] to my cousin's wedding.\n\nSunny weather always puts me in a good [9].\n\nA hammer is a useful [10] to have at home.",
+      "passage": "Let's meet at the [1] on the corner for coffee.\n\nI received an [2] to my cousin's wedding.\n\nExercise is a great way to reduce [3].\n\nDark clouds are a [4] that it will rain soon.\n\nSunny weather always puts me in a good [5].\n\nA hammer is a useful [6] to have at home.\n\nHe gave her a diamond [7] when he asked her to marry him.\n\nI had a steamed pork [8] for breakfast.\n\nWould you like a cold [9] after your run?\n\nShe lit a [10] on the birthday cake.",
       "answers": {
-        "1": "A",
-        "2": "D",
+        "1": "B",
+        "2": "E",
         "3": "I",
-        "4": "C",
-        "5": "B",
-        "6": "G",
-        "7": "H",
-        "8": "E",
-        "9": "F",
-        "10": "J"
+        "4": "H",
+        "5": "F",
+        "6": "J",
+        "7": "G",
+        "8": "A",
+        "9": "D",
+        "10": "C"
       }
     },
     "discourse": {
       "options": [
-        "A. You can even relax with a drink while you work.",
+        "A. But buying tools and learning new skills can feel overwhelming.",
         "B. Then it might be time to buy your own supplies.",
-        "C. DIY cafes only sell expensive jewelry.",
+        "C. You can even relax with a drink while you work.",
         "D. For example, it can ease stress and improve your mood.",
-        "E. But buying tools and learning new skills can feel overwhelming."
+        "E. DIY cafes only sell expensive jewelry."
       ],
       "paragraphs": [
         "Sometimes you see something cute, like a candle shaped like a steamed bun.",
@@ -4269,8 +4269,8 @@ const MAGAZINE_UNITS_SC202512 = {
         "If you keep going back, you may have found a new hobby. [4]"
       ],
       "answers": {
-        "1": "E",
-        "2": "A",
+        "1": "A",
+        "2": "C",
         "3": "D",
         "4": "B"
       }
@@ -4281,36 +4281,36 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 1,
           "question": "What is the article mainly about?",
           "options": [
-            "A. How to make steamed buns at home.",
-            "B. Why jewelry is expensive.",
-            "C. How to open your own cafe.",
-            "D. DIY cafes are an easy way to try a new craft."
+            "A. Why jewelry is expensive.",
+            "B. How to open your own cafe.",
+            "C. DIY cafes are an easy way to try a new craft.",
+            "D. How to make steamed buns at home."
           ],
-          "answer": "D",
+          "answer": "C",
           "explanation": "主旨題。文章介紹DIY咖啡館讓人輕鬆嘗試手作、找到新嗜好。"
         },
         {
           "id": 2,
           "question": "Why can getting started with a craft feel overwhelming?",
           "options": [
-            "A. There are many tools to buy and techniques to learn.",
+            "A. Materials are hard to carry.",
             "B. Crafts are only for children.",
             "C. Cafes are always crowded.",
-            "D. Materials are hard to carry."
+            "D. There are many tools to buy and techniques to learn."
           ],
-          "answer": "A",
+          "answer": "D",
           "explanation": "細節題。「so many tools to buy, techniques to learn and YouTube videos to watch」。"
         },
         {
           "id": 3,
           "question": "What do DIY cafes offer?",
           "options": [
-            "A. Materials, clear instructions and help from instructors.",
-            "B. Cooking classes for chefs.",
-            "C. Jobs for artists.",
-            "D. Free YouTube videos."
+            "A. Jobs for artists.",
+            "B. Free YouTube videos.",
+            "C. Cooking classes for chefs.",
+            "D. Materials, clear instructions and help from instructors."
           ],
-          "answer": "A",
+          "answer": "D",
           "explanation": "細節題。「They offer the materials, clear instructions and help from instructors.」"
         },
         {
@@ -4318,11 +4318,11 @@ const MAGAZINE_UNITS_SC202512 = {
           "question": "According to the article, when might it be time to buy your own supplies?",
           "options": [
             "A. When your friends tell you to.",
-            "B. When the cafe closes.",
-            "C. When you find yourself returning to the craft.",
-            "D. Before you ever try the craft."
+            "B. When you find yourself returning to the craft.",
+            "C. Before you ever try the craft.",
+            "D. When the cafe closes."
           ],
-          "answer": "C",
+          "answer": "B",
           "explanation": "細節題。「If you find yourself returning… That might mean it’s time to invest in your own supplies.」"
         }
       ]
@@ -4648,49 +4648,49 @@ const MAGAZINE_UNITS_SC202512 = {
         "id": 1,
         "question": "She knitted a pair of warm ______ for her little brother.",
         "options": [
-          "A. mittens",
-          "B. muffins",
+          "A. muffins",
+          "B. mittens",
           "C. mirrors",
           "D. missions"
         ],
-        "answer": "A",
-        "explanation": "【選項解析】\n- (A) mittens (n.) 連指手套 (正解)\n- (B) muffins (n.) 瑪芬蛋糕\n- (C) mirrors (n.) 鏡子\n- (D) missions (n.) 任務"
+        "answer": "B",
+        "explanation": "【選項解析】\n- (A) muffins (n.) 瑪芬蛋糕\n- (B) mittens (n.) 連指手套 (正解)\n- (C) mirrors (n.) 鏡子\n- (D) missions (n.) 任務"
       },
       {
         "id": 2,
         "question": "The children lay on the grass and ______ at the stars in the night sky.",
         "options": [
-          "A. gazed",
-          "B. grazed",
+          "A. grazed",
+          "B. glued",
           "C. graded",
-          "D. glued"
+          "D. gazed"
         ],
-        "answer": "A",
-        "explanation": "【選項解析】\n- (A) gazed (v.) 凝視 (正解)\n- (B) grazed (v.) 吃草\n- (C) graded (v.) 評分\n- (D) glued (v.) 黏貼"
+        "answer": "D",
+        "explanation": "【選項解析】\n- (A) grazed (v.) 吃草\n- (B) glued (v.) 黏貼\n- (C) graded (v.) 評分\n- (D) gazed (v.) 凝視 (正解)"
       },
       {
         "id": 3,
         "question": "The old woman gave all her money to ______ to help the poor.",
         "options": [
-          "A. cavity",
-          "B. charity",
-          "C. celebrity",
-          "D. clarity"
+          "A. clarity",
+          "B. celebrity",
+          "C. charity",
+          "D. cavity"
         ],
-        "answer": "B",
-        "explanation": "【選項解析】\n- (A) cavity (n.) 蛀牙；洞\n- (B) charity (n.) 慈善 (正解)\n- (C) celebrity (n.) 名人\n- (D) clarity (n.) 清楚"
+        "answer": "C",
+        "explanation": "【選項解析】\n- (A) clarity (n.) 清楚\n- (B) celebrity (n.) 名人\n- (C) charity (n.) 慈善 (正解)\n- (D) cavity (n.) 蛀牙；洞"
       },
       {
         "id": 4,
         "question": "The town became ______ after gold was discovered nearby.",
         "options": [
-          "A. prosperous",
+          "A. poisonous",
           "B. punctual",
-          "C. poisonous",
+          "C. prosperous",
           "D. previous"
         ],
-        "answer": "A",
-        "explanation": "【選項解析】\n- (A) prosperous (adj.) 繁榮的；富裕的 (正解)\n- (B) punctual (adj.) 守時的\n- (C) poisonous (adj.) 有毒的\n- (D) previous (adj.) 先前的"
+        "answer": "C",
+        "explanation": "【選項解析】\n- (A) poisonous (adj.) 有毒的\n- (B) punctual (adj.) 守時的\n- (C) prosperous (adj.) 繁榮的；富裕的 (正解)\n- (D) previous (adj.) 先前的"
       }
     ],
     "cloze": {
@@ -4699,54 +4699,54 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 1,
           "options": [
-            "A. although",
-            "B. so",
-            "C. unless",
-            "D. because"
+            "A. so",
+            "B. unless",
+            "C. because",
+            "D. although"
           ],
-          "answer": "A",
+          "answer": "D",
           "explanation": "although 雖然：她很高興，雖然不期待收到禮物，前後語意相反。"
         },
         {
           "id": 2,
           "options": [
-            "A. about",
-            "B. of",
+            "A. for",
+            "B. about",
             "C. with",
-            "D. for"
+            "D. of"
           ],
-          "answer": "B",
+          "answer": "D",
           "explanation": "take care of… 照顧…。"
         },
         {
           "id": 3,
           "options": [
-            "A. than",
-            "B. unless",
+            "A. as",
+            "B. than",
             "C. whether",
-            "D. as"
+            "D. unless"
           ],
-          "answer": "D",
+          "answer": "A",
           "explanation": "as 如同：像愛鄰居一樣愛這隻鳥。"
         },
         {
           "id": 4,
           "options": [
             "A. between",
-            "B. across",
-            "C. through",
+            "B. through",
+            "C. across",
             "D. over"
           ],
-          "answer": "C",
+          "answer": "B",
           "explanation": "look in through the window 從窗戶往裡看。"
         },
         {
           "id": 5,
           "options": [
-            "A. were",
+            "A. had",
             "B. was",
-            "C. did",
-            "D. had"
+            "C. were",
+            "D. did"
           ],
           "answer": "B",
           "explanation": "be touched by… 被…感動；主詞 Mr. King 為單數，用 was，與 had heard 由 and 連接。"
@@ -4766,27 +4766,27 @@ const MAGAZINE_UNITS_SC202512 = {
         "(I) shoes",
         "(J) window"
       ],
-      "passage": "Open the [1] to let in some fresh air.\n\nI made a sandwich with two slices of [2].\n\nOur [3] next door often waters our plants when we're away.\n\nShe carried a [4] full of apples from the farm.\n\nWe sat by the [5] to keep warm.\n\nA small [6] built a nest in the tree outside my room.\n\nWhat did you get as a birthday [7]?\n\nThese new [8] hurt my feet.\n\nIn the story, a [9] with magic wings granted the girl three wishes.\n\nIt's cold tonight, so put an extra [10] on your bed.",
+      "passage": "We sat by the [1] to keep warm.\n\nOpen the [2] to let in some fresh air.\n\nOur [3] next door often waters our plants when we're away.\n\nIt's cold tonight, so put an extra [4] on your bed.\n\nWhat did you get as a birthday [5]?\n\nThese new [6] hurt my feet.\n\nIn the story, a [7] with magic wings granted the girl three wishes.\n\nI made a sandwich with two slices of [8].\n\nA small [9] built a nest in the tree outside my room.\n\nShe carried a [10] full of apples from the farm.",
       "answers": {
-        "1": "J",
-        "2": "D",
+        "1": "F",
+        "2": "J",
         "3": "G",
-        "4": "A",
-        "5": "F",
-        "6": "B",
-        "7": "H",
-        "8": "I",
-        "9": "E",
-        "10": "C"
+        "4": "C",
+        "5": "H",
+        "6": "I",
+        "7": "E",
+        "8": "D",
+        "9": "B",
+        "10": "A"
       }
     },
     "discourse": {
       "options": [
         "A. On the way, she found a small robin and picked it up.",
-        "B. Tilly decided to sell the bird to buy presents.",
-        "C. The next morning, she found wood, food and warm clothes at her door.",
-        "D. But Tilly said she would love the bird as she loved her neighbor.",
-        "E. He had heard Tilly's words and learned a lesson from her kindness."
+        "B. He had heard Tilly's words and learned a lesson from her kindness.",
+        "C. Tilly decided to sell the bird to buy presents.",
+        "D. The next morning, she found wood, food and warm clothes at her door.",
+        "E. But Tilly said she would love the bird as she loved her neighbor."
       ],
       "paragraphs": [
         "On the day before Christmas, Tilly walked home with two other girls.",
@@ -4796,9 +4796,9 @@ const MAGAZINE_UNITS_SC202512 = {
       ],
       "answers": {
         "1": "A",
-        "2": "D",
-        "3": "C",
-        "4": "E"
+        "2": "E",
+        "3": "D",
+        "4": "B"
       }
     },
     "reading": {
@@ -4808,23 +4808,23 @@ const MAGAZINE_UNITS_SC202512 = {
           "question": "What is the story mainly about?",
           "options": [
             "A. Why rich people don't like birds.",
-            "B. A girl's trip to the city.",
-            "C. A poor girl's kindness is rewarded on Christmas.",
+            "B. A poor girl's kindness is rewarded on Christmas.",
+            "C. A girl's trip to the city.",
             "D. How to take care of a robin."
           ],
-          "answer": "C",
+          "answer": "B",
           "explanation": "主旨題。蒂莉善待一隻小鳥，她的善良感動了富有的鄰居，換來一份聖誕驚喜。"
         },
         {
           "id": 2,
           "question": "Why did Kate think helping the bird was a waste of time?",
           "options": [
-            "A. It was already Christmas.",
-            "B. The bird couldn't pay Tilly back.",
-            "C. The bird was too big.",
-            "D. Tilly's mother didn't like birds."
+            "A. The bird couldn't pay Tilly back.",
+            "B. It was already Christmas.",
+            "C. Tilly's mother didn't like birds.",
+            "D. The bird was too big."
           ],
-          "answer": "B",
+          "answer": "A",
           "explanation": "細節題。「He can’t pay you for taking care of him… it isn’t worthwhile to help folks that can’t help us」。"
         },
         {
@@ -4832,23 +4832,23 @@ const MAGAZINE_UNITS_SC202512 = {
           "question": "Who left the gifts at Tilly's door?",
           "options": [
             "A. Kate.",
-            "B. Bessy.",
+            "B. Mr. King.",
             "C. Tilly's mother.",
-            "D. Mr. King."
+            "D. Bessy."
           ],
-          "answer": "D",
+          "answer": "B",
           "explanation": "推論題。最後一段說金先生聽到了女孩們的對話並受到感動，前一晚窗外的人影就是他。"
         },
         {
           "id": 4,
           "question": "What does “The prosperous neighbor learned a lesson from the poor one” mean?",
           "options": [
-            "A. The neighbors had a fight.",
-            "B. Mr. King learned about kindness from Tilly.",
+            "A. Tilly learned how to become rich.",
+            "B. The neighbors had a fight.",
             "C. Mr. King taught Tilly a lesson.",
-            "D. Tilly learned how to become rich."
+            "D. Mr. King learned about kindness from Tilly."
           ],
-          "answer": "B",
+          "answer": "D",
           "explanation": "推論題。富有的鄰居（金先生）從貧窮的鄰居（蒂莉）身上學到了愛鄰如己。"
         }
       ]
@@ -5072,49 +5072,49 @@ const MAGAZINE_UNITS_SC202512 = {
         "id": 1,
         "question": "Pilots train in machines that ______ real flying conditions.",
         "options": [
-          "A. satisfy",
+          "A. stimulate",
           "B. simulate",
-          "C. separate",
-          "D. stimulate"
+          "C. satisfy",
+          "D. separate"
         ],
         "answer": "B",
-        "explanation": "【選項解析】\n- (A) satisfy (v.) 使滿意\n- (B) simulate (v.) 模擬 (正解)\n- (C) separate (v.) 分開\n- (D) stimulate (v.) 刺激"
+        "explanation": "【選項解析】\n- (A) stimulate (v.) 刺激\n- (B) simulate (v.) 模擬 (正解)\n- (C) satisfy (v.) 使滿意\n- (D) separate (v.) 分開"
       },
       {
         "id": 2,
         "question": "The company plans to ______ 50 new workers this year.",
         "options": [
           "A. retire",
-          "B. recruit",
+          "B. recite",
           "C. recover",
-          "D. recite"
+          "D. recruit"
         ],
-        "answer": "B",
-        "explanation": "【選項解析】\n- (A) retire (v.) 退休\n- (B) recruit (v.) 招募 (正解)\n- (C) recover (v.) 恢復\n- (D) recite (v.) 背誦"
+        "answer": "D",
+        "explanation": "【選項解析】\n- (A) retire (v.) 退休\n- (B) recite (v.) 背誦\n- (C) recover (v.) 恢復\n- (D) recruit (v.) 招募 (正解)"
       },
       {
         "id": 3,
         "question": "Water is ______ to all living things.",
         "options": [
           "A. incapable",
-          "B. indispensable",
-          "C. inexpensive",
+          "B. inexpensive",
+          "C. indispensable",
           "D. invisible"
         ],
-        "answer": "B",
-        "explanation": "【選項解析】\n- (A) incapable (adj.) 無能力的\n- (B) indispensable (adj.) 不可或缺的 (正解)\n- (C) inexpensive (adj.) 不貴的\n- (D) invisible (adj.) 看不見的"
+        "answer": "C",
+        "explanation": "【選項解析】\n- (A) incapable (adj.) 無能力的\n- (B) inexpensive (adj.) 不貴的\n- (C) indispensable (adj.) 不可或缺的 (正解)\n- (D) invisible (adj.) 看不見的"
       },
       {
         "id": 4,
         "question": "After getting chickenpox once, most people become ______ to it.",
         "options": [
           "A. immune",
-          "B. immoral",
-          "C. immense",
+          "B. immense",
+          "C. immoral",
           "D. immature"
         ],
         "answer": "A",
-        "explanation": "【選項解析】\n- (A) immune (adj.) 免疫的 (正解)\n- (B) immoral (adj.) 不道德的\n- (C) immense (adj.) 巨大的\n- (D) immature (adj.) 不成熟的"
+        "explanation": "【選項解析】\n- (A) immune (adj.) 免疫的 (正解)\n- (B) immense (adj.) 巨大的\n- (C) immoral (adj.) 不道德的\n- (D) immature (adj.) 不成熟的"
       }
     ],
     "cloze": {
@@ -5123,32 +5123,32 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 1,
           "options": [
-            "A. would infect",
+            "A. would effect",
             "B. would reflect",
-            "C. would effect",
-            "D. would affect"
+            "C. would affect",
+            "D. would infect"
           ],
-          "answer": "D",
+          "answer": "C",
           "explanation": "affect 影響（動詞）；effect 當動詞是「使發生」，infect 感染、reflect 反映。"
         },
         {
           "id": 2,
           "options": [
-            "A. by",
-            "B. with",
-            "C. for",
-            "D. to"
+            "A. with",
+            "B. to",
+            "C. by",
+            "D. for"
           ],
-          "answer": "D",
+          "answer": "B",
           "explanation": "be related to… 與…有關。"
         },
         {
           "id": 3,
           "options": [
             "A. so that",
-            "B. although",
+            "B. unless",
             "C. because",
-            "D. unless"
+            "D. although"
           ],
           "answer": "C",
           "explanation": "because 因為：招募他們是因為他們的內耳沒有正常的平衡感。"
@@ -5156,23 +5156,23 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 4,
           "options": [
-            "A. unless",
-            "B. if",
-            "C. until",
-            "D. while"
+            "A. until",
+            "B. while",
+            "C. if",
+            "D. unless"
           ],
-          "answer": "D",
+          "answer": "B",
           "explanation": "while 而、然而，表對比：他們沒事，研究人員卻暈船了。"
         },
         {
           "id": 5,
           "options": [
-            "A. into",
+            "A. onto",
             "B. within",
-            "C. onto",
-            "D. upon"
+            "C. upon",
+            "D. into"
           ],
-          "answer": "A",
+          "answer": "D",
           "explanation": "go into space 進入太空。"
         }
       ]
@@ -5190,27 +5190,27 @@ const MAGAZINE_UNITS_SC202512 = {
         "(I) strength",
         "(J) volunteer"
       ],
-      "passage": "It took all his [1] to lift the heavy box.\n\nShe lost her [2] and fell off the bike.\n\nShe missed two weeks of school because of a serious [3].\n\nHe held the phone to his [4].\n\nBecause of [5], things fall down instead of floating up.\n\nThe [6] floated around inside the space station.\n\nIn science class, we did an [7] with magnets.\n\nWe took a small [8] across the lake.\n\nThe Pacific is the largest [9] in the world.\n\nShe works as a [10] at the animal shelter every weekend.",
+      "passage": "In science class, we did an [1] with magnets.\n\nWe took a small [2] across the lake.\n\nShe lost her [3] and fell off the bike.\n\nHe held the phone to his [4].\n\nThe Pacific is the largest [5] in the world.\n\nBecause of [6], things fall down instead of floating up.\n\nIt took all his [7] to lift the heavy box.\n\nShe works as a [8] at the animal shelter every weekend.\n\nThe [9] floated around inside the space station.\n\nShe missed two weeks of school because of a serious [10].",
       "answers": {
-        "1": "I",
-        "2": "B",
-        "3": "G",
+        "1": "E",
+        "2": "C",
+        "3": "B",
         "4": "D",
-        "5": "F",
-        "6": "A",
-        "7": "E",
-        "8": "C",
-        "9": "H",
-        "10": "J"
+        "5": "H",
+        "6": "F",
+        "7": "I",
+        "8": "J",
+        "9": "A",
+        "10": "G"
       }
     },
     "discourse": {
       "options": [
-        "A. NASA later chose all 11 men to fly to the moon.",
-        "B. Although none of them became astronauts, they paved the way for those who did.",
-        "C. Because of damage to their inner ears, they did not get motion sick.",
-        "D. However, people in the tests kept getting very motion sick.",
-        "E. On rough seas, the researchers got sick, but the men played cards."
+        "A. On rough seas, the researchers got sick, but the men played cards.",
+        "B. Because of damage to their inner ears, they did not get motion sick.",
+        "C. However, people in the tests kept getting very motion sick.",
+        "D. Although none of them became astronauts, they paved the way for those who did.",
+        "E. NASA later chose all 11 men to fly to the moon."
       ],
       "paragraphs": [
         "Few people know about the Gallaudet Eleven, who helped NASA send astronauts into space.",
@@ -5219,10 +5219,10 @@ const MAGAZINE_UNITS_SC202512 = {
         "Their courage helped NASA understand motion sickness. [4]"
       ],
       "answers": {
-        "1": "D",
-        "2": "C",
-        "3": "E",
-        "4": "B"
+        "1": "C",
+        "2": "B",
+        "3": "A",
+        "4": "D"
       }
     },
     "reading": {
@@ -5231,48 +5231,48 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 1,
           "question": "What is the article mainly about?",
           "options": [
-            "A. How a group of deaf men helped NASA's space program.",
-            "B. The history of Gallaudet University.",
-            "C. Why card games are popular on boats.",
-            "D. How astronauts walk on the moon."
+            "A. The history of Gallaudet University.",
+            "B. Why card games are popular on boats.",
+            "C. How astronauts walk on the moon.",
+            "D. How a group of deaf men helped NASA's space program."
           ],
-          "answer": "A",
+          "answer": "D",
           "explanation": "主旨題。文章介紹加勞德特十一人如何協助太空總署研究暈動症。"
         },
         {
           "id": 2,
           "question": "Why were the Gallaudet Eleven immune to motion sickness?",
           "options": [
-            "A. Their inner ears were damaged by a childhood illness.",
-            "B. They took special medicine.",
-            "C. They had been astronauts before.",
+            "A. They had been astronauts before.",
+            "B. Their inner ears were damaged by a childhood illness.",
+            "C. They took special medicine.",
             "D. They practiced on boats every day."
           ],
-          "answer": "A",
+          "answer": "B",
           "explanation": "細節題。「deaf because of a childhood illness that damaged the part of the ear that gives people their sense of balance」。"
         },
         {
           "id": 3,
           "question": "Which was NOT one of the experiments?",
           "options": [
-            "A. Flying to the moon in a rocket.",
-            "B. Living in a rotating room for 12 days.",
-            "C. Riding a small boat on rough seas.",
-            "D. Spinning in a centrifuge."
+            "A. Living in a rotating room for 12 days.",
+            "B. Spinning in a centrifuge.",
+            "C. Flying to the moon in a rocket.",
+            "D. Riding a small boat on rough seas."
           ],
-          "answer": "A",
+          "answer": "C",
           "explanation": "是非題。文中提到離心機、旋轉房間、小船出海三項實驗，沒有搭火箭上月球；他們也都沒有成為太空人。"
         },
         {
           "id": 4,
           "question": "What is the main message of the last paragraph?",
           "options": [
-            "A. A weakness can become a strength in the right situation.",
-            "B. Experiments are too dangerous for people.",
+            "A. Experiments are too dangerous for people.",
+            "B. NASA should hire only deaf astronauts.",
             "C. Disabilities always stop people from success.",
-            "D. NASA should hire only deaf astronauts."
+            "D. A weakness can become a strength in the right situation."
           ],
-          "answer": "A",
+          "answer": "D",
           "explanation": "主旨題。「Under the right circumstances, what seemed like a weakness became a strength.」"
         }
       ]
@@ -5474,13 +5474,13 @@ const MAGAZINE_UNITS_SC202512 = {
         "id": 1,
         "question": "YouTube is a popular ______ for sharing videos.",
         "options": [
-          "A. platform",
-          "B. plateau",
-          "C. pledge",
+          "A. plateau",
+          "B. pledge",
+          "C. platform",
           "D. platter"
         ],
-        "answer": "A",
-        "explanation": "【選項解析】\n- (A) platform (n.) 平台 (正解)\n- (B) plateau (n.) 高原\n- (C) pledge (n.) 誓言\n- (D) platter (n.) 大淺盤"
+        "answer": "C",
+        "explanation": "【選項解析】\n- (A) plateau (n.) 高原\n- (B) pledge (n.) 誓言\n- (C) platform (n.) 平台 (正解)\n- (D) platter (n.) 大淺盤"
       },
       {
         "id": 2,
@@ -5488,35 +5488,35 @@ const MAGAZINE_UNITS_SC202512 = {
         "options": [
           "A. stroll",
           "B. scroll",
-          "C. scrub",
-          "D. sprawl"
+          "C. sprawl",
+          "D. scrub"
         ],
         "answer": "B",
-        "explanation": "【選項解析】\n- (A) stroll (v.) 散步\n- (B) scroll (v.) 捲動 (正解)\n- (C) scrub (v.) 刷洗\n- (D) sprawl (v.) 攤開四肢躺"
+        "explanation": "【選項解析】\n- (A) stroll (v.) 散步\n- (B) scroll (v.) 捲動 (正解)\n- (C) sprawl (v.) 攤開四肢躺\n- (D) scrub (v.) 刷洗"
       },
       {
         "id": 3,
         "question": "Science fiction is my favorite movie ______.",
         "options": [
-          "A. gender",
-          "B. genre",
-          "C. germ",
-          "D. gene"
+          "A. genre",
+          "B. germ",
+          "C. gene",
+          "D. gender"
         ],
-        "answer": "B",
-        "explanation": "【選項解析】\n- (A) gender (n.) 性別\n- (B) genre (n.) 類型 (正解)\n- (C) germ (n.) 細菌\n- (D) gene (n.) 基因"
+        "answer": "A",
+        "explanation": "【選項解析】\n- (A) genre (n.) 類型 (正解)\n- (B) germ (n.) 細菌\n- (C) gene (n.) 基因\n- (D) gender (n.) 性別"
       },
       {
         "id": 4,
         "question": "The novel ______ the life of a poor family in the 1900s.",
         "options": [
           "A. portrays",
-          "B. pollutes",
-          "C. possesses",
+          "B. possesses",
+          "C. pollutes",
           "D. postpones"
         ],
         "answer": "A",
-        "explanation": "【選項解析】\n- (A) portrays (v.) 描繪 (正解)\n- (B) pollutes (v.) 污染\n- (C) possesses (v.) 擁有\n- (D) postpones (v.) 延後"
+        "explanation": "【選項解析】\n- (A) portrays (v.) 描繪 (正解)\n- (B) possesses (v.) 擁有\n- (C) pollutes (v.) 污染\n- (D) postpones (v.) 延後"
       }
     ],
     "cloze": {
@@ -5525,12 +5525,12 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 1,
           "options": [
-            "A. to",
-            "B. on",
-            "C. at",
-            "D. in"
+            "A. in",
+            "B. at",
+            "C. to",
+            "D. on"
           ],
-          "answer": "D",
+          "answer": "A",
           "explanation": "in + 國家：in South Korea。"
         },
         {
@@ -5538,8 +5538,8 @@ const MAGAZINE_UNITS_SC202512 = {
           "options": [
             "A. because of",
             "B. instead of",
-            "C. in case of",
-            "D. in spite of"
+            "C. in spite of",
+            "D. in case of"
           ],
           "answer": "B",
           "explanation": "instead of 而不是：滑動而不是翻頁。"
@@ -5547,32 +5547,32 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 3,
           "options": [
-            "A. his",
-            "B. their",
+            "A. her",
+            "B. his",
             "C. its",
-            "D. her"
+            "D. their"
           ],
-          "answer": "B",
+          "answer": "D",
           "explanation": "所有格 their 指前面的 artists（複數）。"
         },
         {
           "id": 4,
           "options": [
-            "A. at",
-            "B. for",
-            "C. on",
-            "D. to"
+            "A. for",
+            "B. on",
+            "C. to",
+            "D. at"
           ],
-          "answer": "D",
+          "answer": "C",
           "explanation": "look forward to… 期待…。"
         },
         {
           "id": 5,
           "options": [
             "A. into",
-            "B. over",
-            "C. out",
-            "D. onto"
+            "B. out",
+            "C. onto",
+            "D. over"
           ],
           "answer": "A",
           "explanation": "turn A into B 把A變成B；被動為 be turned into。"
@@ -5592,26 +5592,26 @@ const MAGAZINE_UNITS_SC202512 = {
         "(I) story",
         "(J) twist"
       ],
-      "passage": "My little brother loves reading a [1] about superheroes.\n\nI use my [2] to check emails and take pictures.\n\nVan Gogh was a famous Dutch [3].\n\nThe movie had a surprising [4] at the end.\n\nMusic is his greatest [5].\n\nHarry Potter is the main [6] in the book series.\n\nMy mom watches a Korean TV [7] every night.\n\nWe bought popcorn before the [8] started at the cinema.\n\nGrandpa told us a [9] about his childhood.\n\nTurn to [10] 25 of your textbook.",
+      "passage": "We bought popcorn before the [1] started at the cinema.\n\nMusic is his greatest [2].\n\nI use my [3] to check emails and take pictures.\n\nHarry Potter is the main [4] in the book series.\n\nGrandpa told us a [5] about his childhood.\n\nTurn to [6] 25 of your textbook.\n\nVan Gogh was a famous Dutch [7].\n\nMy little brother loves reading a [8] about superheroes.\n\nMy mom watches a Korean TV [9] every night.\n\nThe movie had a surprising [10] at the end.",
       "answers": {
-        "1": "C",
-        "2": "H",
-        "3": "A",
-        "4": "J",
-        "5": "E",
-        "6": "B",
-        "7": "D",
-        "8": "F",
-        "9": "I",
-        "10": "G"
+        "1": "F",
+        "2": "E",
+        "3": "H",
+        "4": "B",
+        "5": "I",
+        "6": "G",
+        "7": "A",
+        "8": "C",
+        "9": "D",
+        "10": "J"
       }
     },
     "discourse": {
       "options": [
-        "A. Most WEBTOON comics are printed as paper books first.",
-        "B. Creators from around the world share their comics on the platform.",
+        "A. Creators from around the world share their comics on the platform.",
+        "B. Its comics are designed for phones, so readers scroll instead of turning pages.",
         "C. New episodes are released regularly, so fans have something to look forward to.",
-        "D. Its comics are designed for phones, so readers scroll instead of turning pages.",
+        "D. Most WEBTOON comics are printed as paper books first.",
         "E. WEBTOON has changed how people create, share and enjoy comics."
       ],
       "paragraphs": [
@@ -5621,8 +5621,8 @@ const MAGAZINE_UNITS_SC202512 = {
         "Some WEBTOON comics have even become TV dramas or movies. [4]"
       ],
       "answers": {
-        "1": "D",
-        "2": "B",
+        "1": "B",
+        "2": "A",
         "3": "C",
         "4": "E"
       }
@@ -5633,48 +5633,48 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 1,
           "question": "What is the article mainly about?",
           "options": [
-            "A. The history of South Korean TV dramas.",
+            "A. How WEBTOON changed the way people enjoy comics.",
             "B. Why people stopped reading comics.",
-            "C. How to draw comics on paper.",
-            "D. How WEBTOON changed the way people enjoy comics."
+            "C. The history of South Korean TV dramas.",
+            "D. How to draw comics on paper."
           ],
-          "answer": "D",
+          "answer": "A",
           "explanation": "主旨題。最後一段：「WEBTOON has changed how people create, share and enjoy comics.」"
         },
         {
           "id": 2,
           "question": "How do readers read WEBTOON comics?",
           "options": [
-            "A. By turning paper pages.",
-            "B. By watching them on TV only.",
-            "C. By listening to audio.",
-            "D. By scrolling on their phones or tablets."
+            "A. By listening to audio.",
+            "B. By scrolling on their phones or tablets.",
+            "C. By turning paper pages.",
+            "D. By watching them on TV only."
           ],
-          "answer": "D",
+          "answer": "B",
           "explanation": "細節題。「Readers scroll on their smartphones instead of turn pages.」"
         },
         {
           "id": 3,
           "question": "How does WEBTOON help artists?",
           "options": [
-            "A. It gives creators from around the world a place to share their work.",
-            "B. It teaches them to write movies.",
+            "A. It pays for their art school.",
+            "B. It gives creators from around the world a place to share their work.",
             "C. It sells their paintings.",
-            "D. It pays for their art school."
+            "D. It teaches them to write movies."
           ],
-          "answer": "A",
+          "answer": "B",
           "explanation": "細節題。「The platform is home to comics created by people from around the world.」"
         },
         {
           "id": 4,
           "question": "Which of the following is TRUE?",
           "options": [
-            "A. All stories follow the same formula.",
+            "A. WEBTOON began in Japan.",
             "B. New issues are released once a year.",
-            "C. WEBTOON began in Japan.",
-            "D. Some WEBTOON comics have been adapted into dramas or movies."
+            "C. Some WEBTOON comics have been adapted into dramas or movies.",
+            "D. All stories follow the same formula."
           ],
-          "answer": "D",
+          "answer": "C",
           "explanation": "細節題。「Many artists even have their comics adapted into television dramas or movies.」"
         }
       ]
@@ -5892,49 +5892,49 @@ const MAGAZINE_UNITS_SC202512 = {
         "id": 1,
         "question": "We held a ______ party for our teacher before she retired.",
         "options": [
-          "A. failure",
-          "B. fairness",
-          "C. farewell",
-          "D. fortune"
+          "A. fortune",
+          "B. farewell",
+          "C. fairness",
+          "D. failure"
         ],
-        "answer": "C",
-        "explanation": "【選項解析】\n- (A) failure (n.) 失敗\n- (B) fairness (n.) 公平\n- (C) farewell (n.) 告別 (正解)\n- (D) fortune (n.) 財富；運氣"
+        "answer": "B",
+        "explanation": "【選項解析】\n- (A) fortune (n.) 財富；運氣\n- (B) farewell (n.) 告別 (正解)\n- (C) fairness (n.) 公平\n- (D) failure (n.) 失敗"
       },
       {
         "id": 2,
         "question": "Take some time to ______ on what you learned this year.",
         "options": [
           "A. reject",
-          "B. repair",
+          "B. remind",
           "C. reflect",
-          "D. remind"
+          "D. repair"
         ],
         "answer": "C",
-        "explanation": "【選項解析】\n- (A) reject (v.) 拒絕\n- (B) repair (v.) 修理\n- (C) reflect (v.) 反思 (正解)\n- (D) remind (v.) 提醒"
+        "explanation": "【選項解析】\n- (A) reject (v.) 拒絕\n- (B) remind (v.) 提醒\n- (C) reflect (v.) 反思 (正解)\n- (D) repair (v.) 修理"
       },
       {
         "id": 3,
         "question": "The people of the country faced many ______ during the war.",
         "options": [
-          "A. headlines",
-          "B. hobbies",
-          "C. hardships",
+          "A. hardships",
+          "B. headlines",
+          "C. hobbies",
           "D. harbors"
         ],
-        "answer": "C",
-        "explanation": "【選項解析】\n- (A) headlines (n.) 標題\n- (B) hobbies (n.) 嗜好\n- (C) hardships (n.) 苦難 (正解)\n- (D) harbors (n.) 港口"
+        "answer": "A",
+        "explanation": "【選項解析】\n- (A) hardships (n.) 苦難 (正解)\n- (B) headlines (n.) 標題\n- (C) hobbies (n.) 嗜好\n- (D) harbors (n.) 港口"
       },
       {
         "id": 4,
         "question": "The year 2000 marked the start of a new ______.",
         "options": [
-          "A. museum",
-          "B. millennium",
-          "C. minimum",
-          "D. medium"
+          "A. minimum",
+          "B. medium",
+          "C. museum",
+          "D. millennium"
         ],
-        "answer": "B",
-        "explanation": "【選項解析】\n- (A) museum (n.) 博物館\n- (B) millennium (n.) 千禧年 (正解)\n- (C) minimum (n.) 最小量\n- (D) medium (n.) 媒介"
+        "answer": "D",
+        "explanation": "【選項解析】\n- (A) minimum (n.) 最小量\n- (B) medium (n.) 媒介\n- (C) museum (n.) 博物館\n- (D) millennium (n.) 千禧年 (正解)"
       }
     ],
     "cloze": {
@@ -5943,34 +5943,34 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 1,
           "options": [
-            "A. in",
+            "A. by",
             "B. on",
-            "C. at",
-            "D. by"
+            "C. in",
+            "D. at"
           ],
-          "answer": "A",
+          "answer": "C",
           "explanation": "年份前用 in：in 1907。"
         },
         {
           "id": 2,
           "options": [
-            "A. what",
-            "B. that",
-            "C. which",
-            "D. it"
+            "A. it",
+            "B. which",
+            "C. what",
+            "D. that"
           ],
-          "answer": "C",
+          "answer": "B",
           "explanation": "逗號後的非限定關係子句用 which，指 the Great War。"
         },
         {
           "id": 3,
           "options": [
-            "A. in",
-            "B. at",
-            "C. for",
+            "A. for",
+            "B. in",
+            "C. at",
             "D. on"
           ],
-          "answer": "C",
+          "answer": "A",
           "explanation": "for the first time 第一次。"
         },
         {
@@ -5978,8 +5978,8 @@ const MAGAZINE_UNITS_SC202512 = {
           "options": [
             "A. Unless",
             "B. As",
-            "C. Whether",
-            "D. Although"
+            "C. Although",
+            "D. Whether"
           ],
           "answer": "B",
           "explanation": "As 當…時、隨著…：隨著2000年接近。"
@@ -5987,12 +5987,12 @@ const MAGAZINE_UNITS_SC202512 = {
         {
           "id": 5,
           "options": [
-            "A. happened",
-            "B. happening",
+            "A. happening",
+            "B. to happen",
             "C. happens",
-            "D. to happen"
+            "D. happened"
           ],
-          "answer": "A",
+          "answer": "D",
           "explanation": "never 後接主要動詞，配合過去的敘述用過去式 happened。"
         }
       ]
@@ -6010,27 +6010,27 @@ const MAGAZINE_UNITS_SC202512 = {
         "(I) wall",
         "(J) year"
       ],
-      "passage": "She listens to [1] while she studies.\n\nThere is a painting hanging on the [2].\n\nThe programmer found a [3] that made the app crash.\n\nWe watched the [4] light up the night sky.\n\nThe kids kicked a [5] around the park.\n\nWe're having a birthday [6] for Tom on Saturday.\n\nHappy New [7]!\n\nA huge [8] gathered to watch the parade.\n\nThe prisoners dreamed of [9].\n\nThe flood was a [10] for the small town.",
+      "passage": "We watched the [1] light up the night sky.\n\nWe're having a birthday [2] for Tom on Saturday.\n\nThe programmer found a [3] that made the app crash.\n\nShe listens to [4] while she studies.\n\nHappy New [5]!\n\nThe prisoners dreamed of [6].\n\nThe flood was a [7] for the small town.\n\nA huge [8] gathered to watch the parade.\n\nThe kids kicked a [9] around the park.\n\nThere is a painting hanging on the [10].",
       "answers": {
-        "1": "G",
-        "2": "I",
+        "1": "E",
+        "2": "H",
         "3": "B",
-        "4": "E",
-        "5": "A",
-        "6": "H",
-        "7": "J",
+        "4": "G",
+        "5": "J",
+        "6": "F",
+        "7": "D",
         "8": "C",
-        "9": "F",
-        "10": "D"
+        "9": "A",
+        "10": "I"
       }
     },
     "discourse": {
       "options": [
-        "A. It was their first shared celebration in decades.",
-        "B. In 1907, the first ball drop took place in New York's Times Square.",
-        "C. Computer companies rushed to fix bugs, but the expected disaster never happened.",
-        "D. Fireworks and music promised brighter days ahead.",
-        "E. Most cities stopped celebrating New Year's Eve after 1999."
+        "A. In 1907, the first ball drop took place in New York's Times Square.",
+        "B. Computer companies rushed to fix bugs, but the expected disaster never happened.",
+        "C. Most cities stopped celebrating New Year's Eve after 1999.",
+        "D. It was their first shared celebration in decades.",
+        "E. Fireworks and music promised brighter days ahead."
       ],
       "paragraphs": [
         "New Year's Eve is a time to say goodbye to the old year and hope for the new one.",
@@ -6039,10 +6039,10 @@ const MAGAZINE_UNITS_SC202512 = {
         "As the year 2000 approached, many people felt nervous. [4]"
       ],
       "answers": {
-        "1": "B",
-        "2": "D",
-        "3": "A",
-        "4": "C"
+        "1": "A",
+        "2": "E",
+        "3": "D",
+        "4": "B"
       }
     },
     "reading": {
@@ -6051,36 +6051,36 @@ const MAGAZINE_UNITS_SC202512 = {
           "id": 1,
           "question": "What is the article mainly about?",
           "options": [
-            "A. How to plan a New Year's party.",
+            "A. Important New Year's Eve events in history.",
             "B. Why computers have bugs.",
-            "C. The history of the Berlin Wall.",
-            "D. Important New Year's Eve events in history."
+            "C. How to plan a New Year's party.",
+            "D. The history of the Berlin Wall."
           ],
-          "answer": "D",
+          "answer": "A",
           "explanation": "主旨題。文章回顧歷史上幾個重要的跨年夜事件。"
         },
         {
           "id": 2,
           "question": "When did the first Times Square ball drop happen?",
           "options": [
-            "A. 1919.",
-            "B. 1907.",
-            "C. 1989.",
-            "D. 1999."
+            "A. 1989.",
+            "B. 1999.",
+            "C. 1919.",
+            "D. 1907."
           ],
-          "answer": "B",
+          "answer": "D",
           "explanation": "細節題。「The first New Year’s Eve ball drop in New York City’s Times Square occurred in 1907.」"
         },
         {
           "id": 3,
           "question": "What did East and West Germans do on New Year's Eve in 1989?",
           "options": [
-            "A. They celebrated together for the first time in decades.",
-            "B. They started the Great War.",
-            "C. They welcomed the new millennium.",
-            "D. They held the first ball drop."
+            "A. They started the Great War.",
+            "B. They held the first ball drop.",
+            "C. They celebrated together for the first time in decades.",
+            "D. They welcomed the new millennium."
           ],
-          "answer": "A",
+          "answer": "C",
           "explanation": "細節題。「East and West Germans celebrated New Year’s Eve together for the first time in decades」。"
         },
         {
@@ -6089,8 +6089,8 @@ const MAGAZINE_UNITS_SC202512 = {
           "options": [
             "A. They expected a computer disaster.",
             "B. The ball drop was cancelled.",
-            "C. There were no fireworks that year.",
-            "D. They thought the Berlin Wall would be rebuilt."
+            "C. They thought the Berlin Wall would be rebuilt.",
+            "D. There were no fireworks that year."
           ],
           "answer": "A",
           "explanation": "細節題。「Computer companies scrambled to fix bugs as people expected a disaster that thankfully never occurred.」"
