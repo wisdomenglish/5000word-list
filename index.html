@@ -1240,6 +1240,7 @@ body.mz-sheet-lock{overflow:hidden;}
 <script src="magazine-4u-dec-data.js"></script>
 <script src="magazine-digest-dec-data.js"></script>
 <script src="magazine-ivy-dec-data.js"></script>
+<script src="magazine-ivya-dec-data.js"></script>
 </head>
 <body>
 <div id="authOverlay">
@@ -4921,7 +4922,8 @@ const MAGAZINES = [
   { id:'202512', brand:'live', label:'12月號', desc:'Live 互動英語', passcodeHash:null, color:'#4361EE', cover:null, data: (typeof MAGAZINE_UNITS_202512!=='undefined') ? MAGAZINE_UNITS_202512 : null },
   { id:'4u202512', brand:'4u', label:'12月號', desc:'空中美語 4U', passcodeHash:null, color:'#10B981', cover:null, data: (typeof MAGAZINE_UNITS_4U202512!=='undefined') ? MAGAZINE_UNITS_4U202512 : null },
   { id:'digest202512', brand:'digest', label:'12月號', desc:'空中美語 Digest', passcodeHash:null, color:'#0D9488', cover:null, data: (typeof MAGAZINE_UNITS_DIGEST202512!=='undefined') ? MAGAZINE_UNITS_DIGEST202512 : null },
-  { id:'ivy202512', brand:'ivy', label:'12月號', desc:'常春藤生活英語', passcodeHash:null, color:'#65A30D', cover:null, data: (typeof MAGAZINE_UNITS_IVY202512!=='undefined') ? MAGAZINE_UNITS_IVY202512 : null }
+  { id:'ivy202512', brand:'ivy', label:'12月號', desc:'常春藤生活英語', passcodeHash:null, color:'#65A30D', cover:null, data: (typeof MAGAZINE_UNITS_IVY202512!=='undefined') ? MAGAZINE_UNITS_IVY202512 : null },
+  { id:'ivya202512', brand:'ivya', label:'12月號', desc:'常春藤解析英語', passcodeHash:null, color:'#0891B2', cover:null, data: (typeof MAGAZINE_UNITS_IVYA202512!=='undefined') ? MAGAZINE_UNITS_IVYA202512 : null }
 ];
 // 雜誌品牌（第一層分類）：MAGAZINES 每期用 brand 欄位對應這裡的 id；新增一期只要在 MAGAZINES 尾端加一筆並填 brand。
 // 新品牌才需要在這裡加一筆。品牌內的月份依 MAGAZINES 陣列順序倒序顯示（越晚加入的越上面）。
@@ -4931,7 +4933,8 @@ const MZ_BRANDS = [
   { id:'sc',     name:'Studio Classroom', color:'#F97316' },
   { id:'4u',     name:'空中美語 4U',       color:'#10B981' },
   { id:'digest', name:'空中美語 Digest',   color:'#0D9488' },
-  { id:'ivy',    name:'常春藤生活英語',     color:'#65A30D' }
+  { id:'ivy',    name:'常春藤生活英語',     color:'#65A30D' },
+  { id:'ivya',   name:'常春藤解析英語',     color:'#0891B2' }
 ];
 let mzBrandId = null;
 function mzBrandIssues(brandId){ return MAGAZINES.filter(m=>m.brand===brandId).reverse(); }
