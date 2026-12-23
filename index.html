@@ -127,6 +127,11 @@ header{top:52px!important;}
 #googleUserName{font-size:0.84rem;color:var(--text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 #googleLogoutBtn{background:none;border:1px solid var(--border);color:var(--muted);padding:5px 10px;border-radius:6px;font-size:0.75rem;cursor:pointer;width:100%;margin-top:8px;transition:border-color .2s;}
 #googleLogoutBtn:hover{color:var(--text);border-color:var(--muted);}
+.apple-auth-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:8px;background:#000;color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:0.88rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.apple-auth-btn svg{width:15px;height:18px;flex-shrink:0;}
+.apple-auth-btn--link{background:#fff;color:#000;border:1px solid #000;}
+.apple-auth-hint{font-size:0.74rem;color:var(--muted);line-height:1.5;margin-top:6px;}
+#googleLoginBtn{min-height:44px;}
 .sync-badge{font-size:0.65rem;color:var(--accent);margin-left:2px;}
 /* ── Profile & Stats (drawer) ── */
 #drawerProfileSection{padding:14px 18px;border-bottom:1px solid var(--border);}
@@ -1298,9 +1303,12 @@ body.mz-sheet-lock{overflow:hidden;}
   <div id="googleAuthArea">
     <div class="drawer-section-label">帳號同步</div>
     <button id="googleLoginBtn" onclick="fbGoogleSignIn()">☁ 同步 Google 帳號</button>
+    <button id="appleLoginBtn" class="apple-auth-btn" onclick="fbAppleSignIn()" style="display:none"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>使用 Apple 登入</button>
+    <div id="appleLoginHint" class="apple-auth-hint" style="display:none">已經用 Google 同步過的同學，請繼續用 Google 登入，資料才會在同一個帳號。</div>
     <div id="googleUserInfo">
       <img id="googleAvatar" src="" alt="">
       <span id="googleUserName"></span>
+      <button id="appleLinkBtn" class="apple-auth-btn apple-auth-btn--link" onclick="fbLinkApple()" style="display:none"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>連結 Apple 登入</button>
       <button id="googleLogoutBtn" onclick="fbSignOut()">登出</button>
     </div>
   </div>
@@ -2596,11 +2604,22 @@ async function showLeaderboard(mode, btn){
     const userInfo  = document.getElementById('googleUserInfo');
     const avatar    = document.getElementById('googleAvatar');
     const nameEl    = document.getElementById('googleUserName');
+    const appleBtn  = document.getElementById('appleLoginBtn');
+    const appleHint = document.getElementById('appleLoginHint');
+    const appleLink = document.getElementById('appleLinkBtn');
+    const appleOn   = _appleLoginEnabled();
     if(user){
       loginBtn.style.display  = 'none';
+      appleBtn.style.display  = 'none';
+      appleHint.style.display = 'none';
       userInfo.style.display  = 'flex';
       avatar.src = user.photoURL || '';
-      nameEl.textContent = user.displayName || user.email || '';
+      avatar.style.display = user.photoURL ? '' : 'none';
+      const relay = /@privaterelay\.appleid\.com$/i.test(user.email || '');
+      nameEl.textContent = user.displayName || (relay ? 'Apple 帳號' : (user.email || ''));
+      const hasApple = (user.providerData || []).some(p => p && p.providerId === 'apple.com');
+      appleLink.style.display = (appleOn && !hasApple) ? 'flex' : 'none';
+      await _linkPendingAppleCredential(user);
       await syncFromCloud(user.uid, db);
       renderDrawerStats();
       if(typeof renderMyWords==='function') renderMyWords();
@@ -2608,10 +2627,94 @@ async function showLeaderboard(mode, btn){
       if(typeof update==='function') update();
     } else {
       loginBtn.style.display  = 'flex';
+      appleBtn.style.display  = appleOn ? 'flex' : 'none';
+      appleHint.style.display = appleOn ? 'block' : 'none';
       userInfo.style.display  = 'none';
     }
   });
 })();
+
+/* ── Apple 登入 ──
+   APPLE_LOGIN_ENABLED：Apple Developer 與 Firebase 都設定好之前先關著；
+   網址加 ?apple=1 可以在這台裝置先測試（會記在 localStorage，?apple=0 取消）。 */
+const APPLE_LOGIN_ENABLED = false;
+function _appleLoginEnabled(){
+  try {
+    const q = new URLSearchParams(location.search).get('apple');
+    if (q === '1') localStorage.setItem('vocab_apple_test', '1');
+    if (q === '0') localStorage.removeItem('vocab_apple_test');
+    return APPLE_LOGIN_ENABLED || localStorage.getItem('vocab_apple_test') === '1';
+  } catch (e) { return APPLE_LOGIN_ENABLED; }
+}
+function _appleProvider(){
+  const p = new firebase.auth.OAuthProvider('apple.com');
+  p.addScope('email');
+  p.addScope('name');
+  p.setCustomParameters({ locale: 'zh_TW' });
+  return p;
+}
+// LINE 內建瀏覽器不能跳出登入視窗：改用手機預設瀏覽器開啟同一頁
+function _authNeedsExternalBrowser(){
+  if (!/\bLine\/\d/i.test(navigator.userAgent)) return false;
+  const url = new URL(location.href);
+  if (url.searchParams.get('openExternalBrowser') !== '1') {
+    url.searchParams.set('openExternalBrowser', '1');
+    location.assign(url.toString());
+  } else {
+    alert('LINE 內建瀏覽器無法登入。請點右下角「⋯」，選「用預設瀏覽器開啟」，再登入一次。');
+  }
+  return true;
+}
+function _appleErrorMessage(e){
+  const code = e && e.code || '';
+  if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' || code === 'auth/user-cancelled') return '';
+  if (code === 'auth/popup-blocked') return '登入視窗被瀏覽器擋住了。請允許這個網站跳出視窗，再按一次。';
+  if (code === 'auth/operation-not-allowed') return 'Apple 登入還沒開放，請先用 Google 登入。';
+  if (code === 'auth/network-request-failed') return '網路連線失敗，請稍後再試。';
+  if (code === 'auth/credential-already-in-use') return '這個 Apple ID 已經連到另一個帳號了。請登出後直接用 Apple 登入那個帳號。';
+  if (code === 'auth/provider-already-linked') return '這個帳號已經連結過 Apple 了。';
+  return '登入失敗：' + (e && e.message || code);
+}
+let _pendingAppleCred = null;
+function fbAppleSignIn(){
+  if (_authNeedsExternalBrowser()) return;
+  firebase.auth().signInWithPopup(_appleProvider()).catch(e => {
+    // 同一個 Email 已經用 Google 登入過：先用 Google 登入，登入後自動把 Apple 連到同一個帳號
+    if (e && e.code === 'auth/account-exists-with-different-credential' && e.credential) {
+      _pendingAppleCred = e.credential;
+      alert('這個 Email 已經用 Google 同步過了。\n\n請按「☁ 同步 Google 帳號」登入，登入後會自動把 Apple 連到同一個帳號，之後兩種方式都能登入。');
+      return;
+    }
+    const msg = _appleErrorMessage(e);
+    if (msg) alert(msg);
+  });
+}
+async function _linkPendingAppleCredential(user){
+  if (!_pendingAppleCred) return;
+  const cred = _pendingAppleCred;
+  _pendingAppleCred = null;
+  try {
+    await user.linkWithCredential(cred);
+    if (typeof m3Snack === 'function') m3Snack('已連結 Apple，下次可以直接用 Apple 登入');
+  } catch (e) {
+    const msg = _appleErrorMessage(e);
+    if (msg) alert(msg);
+  }
+}
+function fbLinkApple(){
+  const user = firebase.auth().currentUser;
+  if (!user) return;
+  if (_authNeedsExternalBrowser()) return;
+  user.linkWithPopup(_appleProvider()).then(() => {
+    const btn = document.getElementById('appleLinkBtn');
+    if (btn) btn.style.display = 'none';
+    if (typeof m3Snack === 'function') m3Snack('已連結 Apple，下次可以直接用 Apple 登入');
+    else alert('已連結 Apple，下次可以直接用 Apple 登入');
+  }).catch(e => {
+    const msg = _appleErrorMessage(e);
+    if (msg) alert(msg);
+  });
+}
 
 function _cookiesBlocked(){
   if (!navigator.cookieEnabled) return true;
