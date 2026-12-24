@@ -120,8 +120,6 @@ header{top:52px!important;}
 /* ── Google Auth (inside drawer) ── */
 #googleAuthArea{padding:18px 18px;border-bottom:1px solid var(--border);}
 #googleAuthArea .drawer-section-label{margin-bottom:12px;}
-#googleLoginBtn{display:flex;align-items:center;gap:8px;width:100%;background:rgba(67,97,238,.08);border:1px solid rgba(67,97,238,.28);border-radius:10px;color:var(--accent);padding:11px 14px;font-size:0.88rem;cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent;}
-#googleLoginBtn:hover{background:rgba(67,97,238,.16);}
 #googleUserInfo{display:none;align-items:center;gap:10px;flex-wrap:wrap;}
 #googleUserInfo img{width:36px;height:36px;border-radius:50%;border:2px solid rgba(67,97,238,.3);}
 #googleUserName{font-size:0.84rem;color:var(--text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -131,7 +129,18 @@ header{top:52px!important;}
 .apple-auth-btn svg{width:15px;height:18px;flex-shrink:0;}
 .apple-auth-btn--link{background:#fff;color:#000;border:1px solid #000;}
 .apple-auth-hint{font-size:0.74rem;color:var(--muted);line-height:1.5;margin-top:6px;}
-#googleLoginBtn{min-height:44px;}
+#loginBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:11px 14px;font-size:0.92rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.login-drawer-hint{font-size:0.74rem;color:var(--muted);line-height:1.5;margin-top:8px;}
+#loginModal{position:fixed;inset:0;z-index:500;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);}
+@media(min-width:600px){#loginModal{align-items:center;}}
+#loginModal .modal-box{max-width:420px;padding-bottom:calc(24px + env(safe-area-inset-bottom));}
+.login-title{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--text);margin-bottom:6px;}
+.login-sub{color:var(--muted);font-size:0.84rem;line-height:1.55;margin-bottom:18px;}
+.login-sub strong{display:block;color:var(--text);font-weight:700;margin-bottom:2px;}
+.google-auth-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;background:#fff;color:#1f1f1f;border:1px solid #747775;border-radius:10px;padding:10px 14px;font-size:0.92rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.google-auth-btn svg{width:18px;height:18px;flex-shrink:0;}
+#loginModal .apple-auth-btn{min-height:48px;margin-top:10px;font-size:0.92rem;}
+#loginModal .apple-auth-hint{margin-top:14px;}
 .sync-badge{font-size:0.65rem;color:var(--accent);margin-left:2px;}
 /* ── Profile & Stats (drawer) ── */
 #drawerProfileSection{padding:14px 18px;border-bottom:1px solid var(--border);}
@@ -605,7 +614,6 @@ a.drawer-nav-btn{display:flex;color:var(--text);}
 .dfb-arrow{color:var(--accent);font-size:1.3rem;line-height:1;}
 .lb-row.lb-self{background:rgba(67,97,238,.06);}
 .lb-count{color:var(--accent);}
-#googleLoginBtn{background:rgba(67,97,238,.07);border-color:rgba(67,97,238,.25);color:var(--accent);}
 /* ── Quiz light theme ── */
 .quiz-setup-title{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 .quiz-card-wrap{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);}
@@ -1210,7 +1218,7 @@ body.mz-sheet-lock{overflow:hidden;}
   #globalTopBar,#bottomNav,#sideDrawer,#drawerOverlay,
   #homeSection,#dictSection,#quizSection,#myWordsSection,
   #paragraphSection,#magazineSection,#moreSection,#progressSection,#newsSection,
-  #wordModal,#phraseModal,#addWordModal,#reportModal,#announceModal,
+  #wordModal,#phraseModal,#addWordModal,#reportModal,#announceModal,#loginModal,
   #exShareModal,#statsShareModal,#focusModal,#wotdModal,#profileModal{display:none !important;}
   body{padding:0 !important;margin:0 !important;background:#fff !important;}
   #mzPrintArea{display:block !important;max-width:800px;margin:0 auto;padding:16px;background:#fff;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;}
@@ -1302,9 +1310,8 @@ body.mz-sheet-lock{overflow:hidden;}
   </div>
   <div id="googleAuthArea">
     <div class="drawer-section-label">帳號同步</div>
-    <button id="googleLoginBtn" onclick="fbGoogleSignIn()">☁ 同步 Google 帳號</button>
-    <button id="appleLoginBtn" class="apple-auth-btn" onclick="fbAppleSignIn()" style="display:none"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>使用 Apple 登入</button>
-    <div id="appleLoginHint" class="apple-auth-hint" style="display:none">已經用 Google 同步過的同學，請繼續用 Google 登入，資料才會在同一個帳號。</div>
+    <button id="loginBtn" onclick="openLoginModal()">登入</button>
+    <div id="loginDrawerHint" class="login-drawer-hint">登入才能保留雲端單字庫紀錄。</div>
     <div id="googleUserInfo">
       <img id="googleAvatar" src="" alt="">
       <span id="googleUserName"></span>
@@ -1491,7 +1498,7 @@ body.mz-sheet-lock{overflow:hidden;}
       <div style="background:rgba(67,97,238,.08);border:1px solid rgba(67,97,238,.25);border-radius:10px;padding:12px 14px;margin-top:12px;">
         <div style="color:var(--accent);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">💡 使用技巧</div>
         <ul class="news-list" style="margin:0">
-          <li>點右上角 <strong>☰ 選單</strong> → <strong>☁ 同步 Google 帳號</strong> → 選 Google 帳號登入 → 完成後顯示你的大頭貼</li>
+          <li>點右上角 <strong>☰ 選單</strong> → <strong>登入</strong> → 選 Google 或 Apple 登入 → 完成後顯示你的名字</li>
           <li>第一次登入時，裝置上已有的自訂單字會自動上傳至雲端</li>
           <li>之後每次新增或刪除單字，都會即時同步到雲端</li>
           <li>換手機或重裝 App 後，登入同一 Google 帳號就能立刻取回所有單字</li>
@@ -2103,6 +2110,17 @@ body.mz-sheet-lock{overflow:hidden;}
 </div>
 
 <!-- 回報問題 Modal -->
+<div id="loginModal" style="display:none" onclick="if(event.target===this)closeLoginModal()">
+  <div class="modal-box">
+    <div class="modal-drag"></div>
+    <button class="modal-close" onclick="closeLoginModal()" aria-label="關閉">✕</button>
+    <div class="login-title">登入</div>
+    <div class="login-sub"><strong>登入後才能把單字庫紀錄保留在雲端。</strong>自訂單字、⭐ 複習清單和資料夾都會同步，換手機或重裝 App 也不會不見；沒有登入時，紀錄只存在這台裝置上。</div>
+    <button id="googleLoginBtn" class="google-auth-btn" onclick="fbGoogleSignIn()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>使用 Google 登入</button>
+        <button id="appleLoginBtn" class="apple-auth-btn" onclick="fbAppleSignIn()"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>使用 Apple 登入</button>
+    <div id="appleLoginHint" class="apple-auth-hint">已經用 Google 同步過的同學，請繼續用 Google 登入，資料才會在同一個帳號。</div>
+  </div>
+</div>
 <div id="reportModal" style="display:none" onclick="if(event.target===this)closeReportModal()">
   <div class="modal-box" style="max-height:88vh">
     <div class="modal-drag"></div>
@@ -2600,7 +2618,8 @@ async function showLeaderboard(mode, btn){
 
   auth.onAuthStateChanged(async user => {
     window._fbUser = user;
-    const loginBtn  = document.getElementById('googleLoginBtn');
+    const loginBtn  = document.getElementById('loginBtn');
+    const loginHint = document.getElementById('loginDrawerHint');
     const userInfo  = document.getElementById('googleUserInfo');
     const avatar    = document.getElementById('googleAvatar');
     const nameEl    = document.getElementById('googleUserName');
@@ -2610,8 +2629,8 @@ async function showLeaderboard(mode, btn){
     const appleOn   = _appleLoginEnabled();
     if(user){
       loginBtn.style.display  = 'none';
-      appleBtn.style.display  = 'none';
-      appleHint.style.display = 'none';
+      loginHint.style.display = 'none';
+      closeLoginModal();
       userInfo.style.display  = 'flex';
       avatar.src = user.photoURL || '';
       avatar.style.display = user.photoURL ? '' : 'none';
@@ -2627,6 +2646,7 @@ async function showLeaderboard(mode, btn){
       if(typeof update==='function') update();
     } else {
       loginBtn.style.display  = 'flex';
+      loginHint.style.display = 'block';
       appleBtn.style.display  = appleOn ? 'flex' : 'none';
       appleHint.style.display = appleOn ? 'block' : 'none';
       userInfo.style.display  = 'none';
@@ -2675,6 +2695,17 @@ function _appleErrorMessage(e){
   if (code === 'auth/provider-already-linked') return '這個帳號已經連結過 Apple 了。';
   return '登入失敗：' + (e && e.message || code);
 }
+function openLoginModal(){
+  if (typeof closeDrawer === 'function') closeDrawer();
+  const on = _appleLoginEnabled();
+  document.getElementById('appleLoginBtn').style.display  = on ? 'flex' : 'none';
+  document.getElementById('appleLoginHint').style.display = on ? 'block' : 'none';
+  document.getElementById('loginModal').style.display = 'flex';
+}
+function closeLoginModal(){
+  const m = document.getElementById('loginModal');
+  if (m) m.style.display = 'none';
+}
 let _pendingAppleCred = null;
 function fbAppleSignIn(){
   if (_authNeedsExternalBrowser()) return;
@@ -2682,7 +2713,7 @@ function fbAppleSignIn(){
     // 同一個 Email 已經用 Google 登入過：先用 Google 登入，登入後自動把 Apple 連到同一個帳號
     if (e && e.code === 'auth/account-exists-with-different-credential' && e.credential) {
       _pendingAppleCred = e.credential;
-      alert('這個 Email 已經用 Google 同步過了。\n\n請按「☁ 同步 Google 帳號」登入，登入後會自動把 Apple 連到同一個帳號，之後兩種方式都能登入。');
+      alert('這個 Email 已經用 Google 同步過了。\n\n請按「使用 Google 登入」，登入後會自動把 Apple 連到同一個帳號，之後兩種方式都能登入。');
       return;
     }
     const msg = _appleErrorMessage(e);
@@ -4120,7 +4151,7 @@ function renderCheckinBoard(posts, permPosts, user){
         <input type="file" id="checkinFileInput" accept="image/*" multiple style="display:none" onchange="onCheckinFilePick(event)">
       </div>`;
   } else {
-    inputHtml = `<div class="checkin-login-hint">請<button class="checkin-login-btn" onclick="fbGoogleSignIn()">登入 Google 帳號</button>以簽到留言</div>`;
+    inputHtml = `<div class="checkin-login-hint">請<button class="checkin-login-btn" onclick="openLoginModal()">登入</button>以簽到留言</div>`;
   }
   const renderPost = (p, pinned) => {
     const likeCount = Object.keys(p.likes || {}).length;
@@ -8352,6 +8383,7 @@ const M3_SHEETS = [
   {wrap:'phraseModal',  box:'.modal-box',  open:['openPhraseModal'], close:'closePhraseModal', hero:true},
   {wrap:'addWordModal', box:'.modal-box',  open:['openAddWordModal'],close:'closeAddWordModal'},
   {wrap:'reportModal',  box:'.modal-box',  open:['openReportModal'], close:'closeReportModal'},
+  {wrap:'loginModal',   box:'.modal-box',  open:['openLoginModal'],  close:'closeLoginModal'},
   {wrap:'folderSheet',  box:'.fs-box',     open:['openFolderSheet','openPhraseFolderSheet','_openBulkFolderSheet'], close:'closeFolderSheet'},
   {wrap:'mzBlankSheet', box:'.mz-sheet',   open:['mzOpenBlank','mzOpenPassageSheet'], close:'mzCloseBlank'},
 ];
