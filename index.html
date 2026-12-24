@@ -2637,7 +2637,7 @@ async function showLeaderboard(mode, btn){
 /* ── Apple 登入 ──
    APPLE_LOGIN_ENABLED：Apple Developer 與 Firebase 都設定好之前先關著；
    網址加 ?apple=1 可以在這台裝置先測試（會記在 localStorage，?apple=0 取消）。 */
-const APPLE_LOGIN_ENABLED = false;
+const APPLE_LOGIN_ENABLED = true;
 function _appleLoginEnabled(){
   try {
     const q = new URLSearchParams(location.search).get('apple');
