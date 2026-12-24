@@ -1516,6 +1516,25 @@ body.mz-sheet-lock{overflow:hidden;}
     <div class="news-index-section">
       <div class="news-index-section-title">📋 更新紀錄</div>
 
+      <!-- 2026-12-24 Facebook 登入 -->
+      <div class="news-index-entry">
+        <div class="news-index-item" onclick="toggleNewsDetail(this.parentElement)">
+          <span class="news-date">2026-12-24</span>
+          <span class="news-type feature">新功能</span>
+          <span class="ni-title">🔵 新增 Facebook 登入</span>
+          <span class="news-arrow">›</span>
+        </div>
+        <div class="news-detail">
+          <ul class="news-list">
+            <li>點右上角 <strong>☰ 選單</strong> → <strong>登入</strong>，現在可以選 <strong>Google</strong>、<strong>Apple</strong> 或 <strong>Facebook</strong> 登入。</li>
+            <li>已經用 Google 或 Apple 登入的同學，請繼續用原本的方式登入；想改用 Facebook 的話，登入後在選單按「<strong>連結 Facebook 登入</strong>」，資料會留在同一個帳號。</li>
+            <li>如果 Facebook 的 Email 跟你原本登入用的一樣，App 會請你先用原本的方式登入，再自動把 Facebook 連到同一個帳號。</li>
+            <li>從 Facebook 或 Instagram 裡點開連結時無法登入，請點右上角「⋯」，選「在瀏覽器中開啟」。</li>
+            <li>想了解我們保存哪些資料、怎麼刪除，請看登入視窗最下方的「隱私權政策與刪除資料」。</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- 2026-12-24 Apple 登入 -->
       <div class="news-index-entry">
         <div class="news-index-item" onclick="toggleNewsDetail(this.parentElement)">
@@ -2182,7 +2201,7 @@ body.mz-sheet-lock{overflow:hidden;}
     <div class="announce-title">12月新內容上架了！</div>
     <div class="announce-body">
       <ul class="announce-list">
-        <li><span>🍎</span><span><strong>Apple 登入</strong>：☰ 選單 → <strong>登入</strong>，可以選 Google、Apple 或 Facebook。登入後單字庫紀錄才會保留在雲端</span></li>
+        <li><span>🔑</span><span><strong>新增 Apple、Facebook 登入</strong>：☰ 選單 → <strong>登入</strong>，可以選 Google、Apple 或 Facebook。登入後單字庫紀錄才會保留在雲端</span></li>
         <li><span>📚</span><span><strong>雜誌題庫</strong>：Live、ALL+、Studio Classroom、4U、Digest、常春藤生活英語的 <strong>12 月號</strong>全部上架，還新增 <strong>常春藤解析英語</strong></span></li>
         <li><span>✍️</span><span><strong>作文範文</strong>：首頁新入口，50 回高中英文作文範文，可以放大看</span></li>
       </ul>
@@ -7828,7 +7847,7 @@ function getWotdWord(){
 }
 
 /* 新功能公告（一次性）：優先於每日一字顯示，避免兩個彈窗疊在一起 */
-const ANNOUNCE_KEY = 'vocab_announce_2026_12';   // 換新公告時改這個 key，看過舊公告的人才會再跳出來
+const ANNOUNCE_KEY = 'vocab_announce_2026_12b';   // 換新公告時改這個 key，看過舊公告的人才會再跳出來
 function maybeShowAnnounce(){
   if(localStorage.getItem(ANNOUNCE_KEY)) return false;
   document.getElementById('announceModal').style.display = 'flex';
