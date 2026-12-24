@@ -28,7 +28,7 @@
 - [vocabulary-data.js](vocabulary-data.js) — 外部單字庫（4,548 字，格式：`{w, z, p}`；2026-06-11 由 4,391 擴充至 5,565 後，2026-06-12 精簡純變化形回 4,549，並 AI 校正中文釋義標點，保留原形＋真形容詞/獨立詞；2026-11-20 刪除殘缺重複的 `ssel`，併入 `vessel`）
 - [phrases-data.js](phrases-data.js) — 外部片語庫（1,125 條，格式：`{p, z}`）
 - [manifest.json](manifest.json) — PWA 設定（name: 5000英文單字學習）
-- [sw.js](sw.js) — Service Worker，支援離線使用（目前版本：`vocab-app-v165`）
+- [sw.js](sw.js) — Service Worker，支援離線使用（目前版本：`vocab-app-v166`）
 - [icon-192.png](icon-192.png) / [icon-512.png](icon-512.png) — Wisdom logo 圖示
 
 ### 功能
@@ -266,7 +266,7 @@
 - **Firebase 專案**：`news-english-ef2e4`（與 LINE Bot 共用）
 - **SDK**：Firebase Compat v10（`<script>` 標記，非 ESM），載入 Auth + Firestore
 - **Authentication**：Google Sign-In，授權網域需包含 `wisdomenglish.github.io`
-- **Apple 登入（2026-12-23 程式完成，2026-12-24 後台設定好並開放：Services ID `com.wisdomenglish.vocab.web`，Primary App ID `com.wisdomenglish.vocab`，Team `Y2LFTQPT8A`）**：側邊欄 Google 按鈕下方「使用 Apple 登入」（`fbAppleSignIn()`，`OAuthProvider('apple.com')` + email/name scope + `signInWithPopup`）。**`APPLE_LOGIN_ENABLED = true`**（要暫停就改回 `false` 並升 sw.js；關閉時網址加 `?apple=1` 可在單一裝置測試）。同一個 Email 已用 Google 登入時（`auth/account-exists-with-different-credential`）把 Apple credential 暫存在 `_pendingAppleCred`，提示改用 Google 登入，登入後 `_linkPendingAppleCredential()` 自動 `linkWithCredential`，同一個 UID、資料不變。已登入且沒連過 Apple 的帳號會看到「連結 Apple 登入」（`fbLinkApple()`，`linkWithPopup`）。Apple 隱藏 Email（`@privaterelay.appleid.com`）會變成另一個新帳號，資料不共用，所以按鈕下有提示「已經用 Google 同步過的同學請繼續用 Google 登入」；隱藏 Email 時名稱顯示「Apple 帳號」、沒有頭像就隱藏頭像。LINE 內建瀏覽器同樣改用預設瀏覽器開啟（`_authNeedsExternalBrowser()`）。後台設定：Apple Services ID 的網域填 `news-english-ef2e4.firebaseapp.com`、Return URL 填 `https://news-english-ef2e4.firebaseapp.com/__/auth/handler`；Firebase `news-english-ef2e4` → Authentication → 新增 Apple provider，填 Services ID／Team ID／Key ID／`.p8` 私鑰
+- **Apple 登入（2026-12-23 程式完成，2026-12-24 後台設定好並開放：Services ID `com.wisdomenglish.vocab.web`，Primary App ID `com.wisdomenglish.vocab`，Team `Y2LFTQPT8A`）**：側邊欄只有一顆「登入」（`#loginBtn`，下方提示「登入才能保留雲端單字庫紀錄」）→ `openLoginModal()` 開登入視窗 `#loginModal`（說明＋「使用 Google 登入」`#googleLoginBtn`＋「使用 Apple 登入」，已加進 `M3_SHEETS`；登入成功會自動關閉；簽到板的登入按鈕也開這個視窗）。Apple 用 `fbAppleSignIn()`，`OAuthProvider('apple.com')` + email/name scope + `signInWithPopup`）。**`APPLE_LOGIN_ENABLED = true`**（要暫停就改回 `false` 並升 sw.js；關閉時網址加 `?apple=1` 可在單一裝置測試）。同一個 Email 已用 Google 登入時（`auth/account-exists-with-different-credential`）把 Apple credential 暫存在 `_pendingAppleCred`，提示改用 Google 登入，登入後 `_linkPendingAppleCredential()` 自動 `linkWithCredential`，同一個 UID、資料不變。已登入且沒連過 Apple 的帳號會看到「連結 Apple 登入」（`fbLinkApple()`，`linkWithPopup`）。Apple 隱藏 Email（`@privaterelay.appleid.com`）會變成另一個新帳號，資料不共用，所以按鈕下有提示「已經用 Google 同步過的同學請繼續用 Google 登入」；隱藏 Email 時名稱顯示「Apple 帳號」、沒有頭像就隱藏頭像。LINE 內建瀏覽器同樣改用預設瀏覽器開啟（`_authNeedsExternalBrowser()`）。後台設定：Apple Services ID 的網域填 `news-english-ef2e4.firebaseapp.com`、Return URL 填 `https://news-english-ef2e4.firebaseapp.com/__/auth/handler`；Firebase `news-english-ef2e4` → Authentication → 新增 Apple provider，填 Services ID／Team ID／Key ID／`.p8` 私鑰
 - **Firestore 路徑**：`users/{uid}` 文件，含以下欄位：
   - `customWords`（陣列）：自訂單字庫 `[{word, pos, zh, custom:true}]`
   - `markedWords`（陣列）：⭐ 星號複習清單 `["word1", "word2", ...]`
@@ -279,7 +279,7 @@
 - **`saveStreak(s)`**：`touchStreak()` 每次打卡後寫入 Firestore `users/{uid}.streak`（已登入時）
 - **`syncFromCloud()`**：登入時雲端優先覆蓋本地；舊帳號若雲端缺少 `markedWords` 欄位，自動上傳本地星號。**連續打卡採「取較大次數」合併**：`streak=max(本地,雲端)`、`best=max(全部)`、`lastDate` 取較新者，合併後寫回雲端讓兩裝置一致（符合「從多數那個次數計算起」）
 - **登入流程**：`onAuthStateChanged` → `syncFromCloud(uid)` → 雲端優先覆蓋本地 → 刷新 UI
-- Tab 列右側顯示 **☁ 同步** 按鈕（未登入）或大頭貼＋登出按鈕（已登入）（按鈕位於 ☰ 側邊欄）
+- ☰ 側邊欄顯示「登入」按鈕（未登入）或名字＋登出按鈕（已登入）
 - **未登入**：行為與之前相同，純 localStorage
 
 ### 單字卡模式架構
@@ -1154,7 +1154,7 @@ python3 -m notebooklm login
 - **generateVocabQuiz max_tokens**：必須設為 `4096`（非 1024），10 道題目的 JSON 約需 2500–3000 tokens，1024 會截斷 → `Unexpected end of JSON input` → 500 錯誤
 - **generateVocabQuiz 共享題庫快取（2026-06-12，省 token）**：出題前先用 `quizCacheKey(word)`（小寫、非英數轉 `_`）查 Firebase Realtime DB `/quiz-cache/{key}`，只對「未快取」的單字呼叫 Claude，生成後寫回；跨所有學生每個單字題目只生成一次，命中快取 0 token、約 9 倍快。`initializeFirebase()` 取得 `dbRef`；Firebase 連不上時 fallback 為原本即時生成（不會壞）。回傳依原請求順序合併「快取 + 新生成」。無 TTL（句子不會過期）。若日後啟用 `cefrLevel`，key 會加 `__{cefr}` 後綴避免混用。客戶端 `QUIZ_FN_URL` 打的是 base `generateVocabQuiz`（非 V2/V3）
 - **generateVocabQuiz 唯一解檢查（2026-10-22，使用者回報 sufficient 題目 adequate 也對）**：生成模型（haiku-4-5）常把正解的近義詞當干擾項。現在流程是 生成 → `verifyAndRepairQuizQuestions()`（`claude-haiku-5-5`，`output_config.effort:"medium"`，逐題列出所有「放進空格也正確」的選項）→ 有多個就用檢查模型提供的替換字換掉干擾項再檢查一次 → 仍不唯一就整個單字重新生成一次再檢查 → 還不行就不出這題。通過的題目標 `v: 2`（`QUIZ_VERIFIED_VERSION`）；**`/quiz-cache` 與客戶端 `vocab_quiz_{word}` 都只信任 `v>=2`**，舊快取不批次重產，而是被請求到時先送檢查（通過就補標 v 沿用、不通過就修或重產）。生成 prompt 也加了「干擾項禁止用近義詞」規則。檢查服務出錯時題目照樣回傳但不標 v、客戶端不存本機（下次會再檢查）。函式 `timeoutSeconds` 拉到 180（新單字首次出題約 30 秒：生成 ~17s + 檢查 ~13s；命中快取 ~1s）
-- **Service Worker 快取版本**：更動 `index.html` 或 `vocabulary-data.js` 需同步升版 `sw.js` 的 `CACHE` 常數（目前 `vocab-app-v165`），否則舊使用者看不到更新
+- **Service Worker 快取版本**：更動 `index.html` 或 `vocabulary-data.js` 需同步升版 `sw.js` 的 `CACHE` 常數（目前 `vocab-app-v166`），否則舊使用者看不到更新
 - **檔案編碼**：`functions/index.js` 和 `package.json` 必須存為 UTF-8（無 BOM），Windows PowerShell redirect 可能產生 UTF-16 BOM 導致部署失敗
 - **⚠️ `line-bot-firebase/functions` 沒有 `package-lock.json`（2026-07-31 發現）**：deploy 時 Cloud Build 用當下 npm 解析到的版本安裝依賴，沒有鎖版本。曾經因此在完全沒改 `package.json` 的情況下，某次 deploy 突然開始失敗（Cloud Run "Container Healthcheck failed"，log 顯示 `Cannot find module '@firebase/app'`，`firebase-admin` 的 database 模組透過 `@firebase/database-compat` 間接需要 `@firebase/app` 和 `@firebase/app-compat`，但這兩個套件沒有被宣告成 `dependencies`、也不會被 npm 自動安裝）。已明確把 `@firebase/app`、`@firebase/app-compat` 加進 `package.json` 的 `dependencies` 並 `npm install` 產生 `package-lock.json`（現在存在了，之後 deploy 會鎖版本，不會再無預警漂移）。日後若又遇到「程式沒改、deploy 卻突然 500/健康檢查失敗」，先查 Cloud Run log 找 `Cannot find module`，不要假設是自己的程式碼壞掉。
 - **行事曆 iCal 日期格式化**：`formatCalendarEvents` 使用 `evt.start`（YYYY-MM-DD 字串）手動格式化日期，不使用 `toLocaleDateString`（Cloud Run 環境下對 Invalid Date 輸出字串 "Invalid Date"）；`startObj` 存為毫秒 timestamp（`getTime()`），用 `getUTC*` 方法讀取時間
