@@ -1501,7 +1501,7 @@ body.mz-sheet-lock{overflow:hidden;}
           <li>點右上角 <strong>☰ 選單</strong> → <strong>登入</strong> → 選 Google 或 Apple 登入 → 完成後顯示你的名字</li>
           <li>第一次登入時，裝置上已有的自訂單字會自動上傳至雲端</li>
           <li>之後每次新增或刪除單字，都會即時同步到雲端</li>
-          <li>換手機或重裝 App 後，登入同一 Google 帳號就能立刻取回所有單字</li>
+          <li>換手機或重裝 App 後，登入同一個帳號（Google 或 Apple）就能立刻取回所有單字</li>
         </ul>
       </div>
     </div>
@@ -1509,6 +1509,25 @@ body.mz-sheet-lock{overflow:hidden;}
     <!-- ══ 更新紀錄索引 ══ -->
     <div class="news-index-section">
       <div class="news-index-section-title">📋 更新紀錄</div>
+
+      <!-- 2026-12-24 Apple 登入 -->
+      <div class="news-index-entry">
+        <div class="news-index-item" onclick="toggleNewsDetail(this.parentElement)">
+          <span class="news-date">2026-12-24</span>
+          <span class="news-type feature">新功能</span>
+          <span class="news-type improve">優化</span>
+          <span class="ni-title">🍎 新增 Apple 登入</span>
+          <span class="news-arrow">›</span>
+        </div>
+        <div class="news-detail">
+          <ul class="news-list">
+            <li>點右上角 <strong>☰ 選單</strong> → <strong>登入</strong>，可以選 <strong>Google</strong> 或 <strong>Apple</strong> 登入。</li>
+            <li>登入後才能把單字庫紀錄保留在雲端：自訂單字、⭐ 複習清單和資料夾都會同步，換手機或重裝 App 也不會不見。</li>
+            <li>已經用 Google 登入的同學，請繼續用 Google 登入；想改用 Apple 的話，登入後在選單按「<strong>連結 Apple 登入</strong>」，資料會留在同一個帳號。</li>
+            <li>用 Apple 登入時如果選「隱藏我的電子郵件」，會變成一個新的帳號，原本的資料不會跟過去。</li>
+          </ul>
+        </div>
+      </div>
 
       <!-- 2026-11-21 英語影片 -->
       <div class="news-index-entry">
@@ -2150,15 +2169,14 @@ body.mz-sheet-lock{overflow:hidden;}
 <!-- 新功能公告 Modal -->
 <div id="announceModal" style="display:none">
   <div class="announce-card">
-    <div class="announce-emoji">📚</div>
-    <div class="announce-badge">11月新內容</div>
-    <div class="announce-title">11月新內容上架了！</div>
+    <div class="announce-emoji">🎄</div>
+    <div class="announce-badge">12月新內容</div>
+    <div class="announce-title">12月新內容上架了！</div>
     <div class="announce-body">
       <ul class="announce-list">
-        <li><span>📚</span><span><strong>雜誌題庫</strong>：Live、ALL+、Studio Classroom、4U、Digest 的 <strong>11 月號</strong>全部上架，還新增 <strong>常春藤生活英語</strong>（10 月號）</span></li>
-        <li><span>🎬</span><span><strong>英語影片</strong>：首頁新入口，精選 YouTube 英語頻道，每天更新</span></li>
-        <li><span>📝</span><span><strong>歷屆翻譯</strong>：首頁新入口，練學測與模擬考的中譯英</span></li>
-        <li><span>👆</span><span>克漏字、文意選填、篇章結構可以<strong>直接點文章裡的空格</strong>作答</span></li>
+        <li><span>🍎</span><span><strong>Apple 登入</strong>：☰ 選單 → <strong>登入</strong>，可以選 Google 或 Apple。登入後單字庫紀錄才會保留在雲端</span></li>
+        <li><span>📚</span><span><strong>雜誌題庫</strong>：Live、ALL+、Studio Classroom、4U、Digest、常春藤生活英語的 <strong>12 月號</strong>全部上架，還新增 <strong>常春藤解析英語</strong></span></li>
+        <li><span>✍️</span><span><strong>作文範文</strong>：首頁新入口，50 回高中英文作文範文，可以放大看</span></li>
       </ul>
     </div>
     <div class="announce-actions">
@@ -7744,7 +7762,7 @@ function getWotdWord(){
 }
 
 /* 新功能公告（一次性）：優先於每日一字顯示，避免兩個彈窗疊在一起 */
-const ANNOUNCE_KEY = 'vocab_announce_2026_11b';   // 換新公告時改這個 key，看過舊公告的人才會再跳出來
+const ANNOUNCE_KEY = 'vocab_announce_2026_12';   // 換新公告時改這個 key，看過舊公告的人才會再跳出來
 function maybeShowAnnounce(){
   if(localStorage.getItem(ANNOUNCE_KEY)) return false;
   document.getElementById('announceModal').style.display = 'flex';
