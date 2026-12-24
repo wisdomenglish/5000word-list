@@ -3405,7 +3405,11 @@ const WISDOM_SOLVE_PROMPT = `你是 Wisdom AI Teacher，一位英文解題助手
 - 全程使用繁體中文
 - 使用分隔線 ━━━━━━━━━━━━━━━━ 和 emoji 區分段落
 - 絕對不使用 ** 粗體標記
-- 若題目不完整、看不懂在問什麼或照片模糊，請直接說明需要補充什麼資訊或請學生重新拍照`;
+- 若題目不完整、看不懂在問什麼或照片模糊，請直接說明需要補充什麼資訊或請學生重新拍照
+
+解題規則：
+- 對等連接詞（and、or、but）連接的不定詞若與前一個 to V 中間隔著修飾語（例如 to talk while chewing or ___），連接詞後面的不定詞要保留 to，標準答案選有 to 的選項（例：to chew），不選省略 to 的原形動詞
+- 先判斷連接詞前後真正對等的成分是什麼，不要只看空格前最近的字`;
 
 async function handleWisdomTextSolve(userMessage, replyToken, token) {
   try {
