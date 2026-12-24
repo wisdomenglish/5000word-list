@@ -1,4 +1,4 @@
-const CACHE = 'vocab-app-v164';
+const CACHE = 'vocab-app-v165';
 const BASE  = '/5000word-list';
 
 self.addEventListener('install', e => {
